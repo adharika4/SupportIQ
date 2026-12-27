@@ -17,6 +17,8 @@ function classify(text) {
       text,
     );
   const unclear =
+    (doc.category === "Billing" &&
+      !/\b(invoice|receipt|payment|card|renewal|declined)\b/i.test(text)) ||
     scores[a] < 0.21 ||
     scores[a] - scores[b] < 0.065 ||
     /\b(cancel|stop|abort)\b/i.test(text) ||
@@ -38,10 +40,70 @@ function classify(text) {
     mode: "Local retrieval",
   };
 }
+const enc = new TextEncoder();
+const random = (n) => crypto.getRandomValues(new Uint8Array(n));
+let current = null;
+async function saveWorkspace(data, profile) {
+  const iv = random(12);
+  const bytes = await crypto.subtle.encrypt(
+    { name: "AES-GCM", iv },
+    profile.key,
+    enc.encode(JSON.stringify(data.tickets)),
+  );
+  localStorage.setItem(
+    profile.name,
+    JSON.stringify({
+      iv: [...iv],
+      salt: [...profile.salt],
+      bytes: [...new Uint8Array(bytes)],
+    }),
+  );
+}
+window.unlock = async (name, password, create) => {
+  const id = "supportiq.v2." + name;
+  const stored = JSON.parse(localStorage.getItem(id) || "null");
+  if (create && stored)
+    throw Error("Workspace already exists in this browser.");
+  if (!create && !stored)
+    throw Error("Check your workspace name and password.");
+  const salt = stored ? new Uint8Array(stored.salt) : random(16);
+  const base = await crypto.subtle.importKey(
+    "raw",
+    enc.encode(password),
+    "PBKDF2",
+    false,
+    ["deriveKey"],
+  );
+  const key = await crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt, iterations: 600000, hash: "SHA-256" },
+    base,
+    { name: "AES-GCM", length: 256 },
+    false,
+    ["encrypt", "decrypt"],
+  );
+  const profile = { name: id, key, salt, data: structuredClone(seed) };
+  if (create) await saveWorkspace(profile.data, profile);
+  else
+    try {
+      const raw = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv: new Uint8Array(stored.iv) },
+        key,
+        new Uint8Array(stored.bytes),
+      );
+      profile.data.tickets = JSON.parse(new TextDecoder().decode(raw));
+    } catch {
+      throw Error("Check your workspace name and password.");
+    }
+  current = profile;
+  window.profileName = name;
+};
+
 window.demoRequest = async (path, opts) => {
   if (path === "/results.json") return fetch("./results.json");
-  const data =
-    JSON.parse(sessionStorage.getItem("supportiq") || "null") || seed;
+  const data = current
+    ? structuredClone(current.data)
+    : JSON.parse(sessionStorage.getItem("supportiq.v2") || "null") ||
+      structuredClone(seed);
   if (opts) {
     if (path === "/api") {
       const ticket = JSON.parse(opts.body);
@@ -55,7 +117,10 @@ window.demoRequest = async (path, opts) => {
       data.tickets.find((t) => t.id === Number(id)).status =
         action === "Reopened" ? null : action;
     }
-    sessionStorage.setItem("supportiq", JSON.stringify(data));
+    if (current) {
+      await saveWorkspace(data, current);
+      current.data = data;
+    } else sessionStorage.setItem("supportiq.v2", JSON.stringify(data));
   }
   return Response.json(data);
 };

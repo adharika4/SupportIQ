@@ -1,0 +1,42 @@
+{
+  "API requests returning 429": {
+    "generated": [
+      "Look at the response for a 429 status and the Retry-After header, which tells you how long to wait.",
+      "Pause your sync for the suggested time, or use exponential backoff with jitter (gradually increasing wait times with random delays) if no time is given.",
+      "Try one safe request again before slowly ramping up your batch concurrency."
+    ],
+    "mode": "Saved Gemini example"
+  },
+  "Unable to sign in with MFA": {
+    "generated": [
+      "Verify that the clock on your device is set to update automatically.",
+      "Use an alternative backup method that you previously set up, if you have one.",
+      "Reach out to your administrator to go through a verified account recovery process if you remain locked out."
+    ],
+    "mode": "Saved Gemini example"
+  },
+  "CSV import keeps failing": {
+    "generated": [
+      "Save a copy of your spreadsheet as a UTF-8 CSV, which is a universal text format, making sure every column has a distinct title.",
+      "Connect all mandatory data fields and look at the initial row that was rejected.",
+      "Test a small batch of your data in a safe testing environment before uploading the complete file."
+    ],
+    "mode": "Saved Gemini example"
+  },
+  "Webhook delivery timeout": {
+    "generated": [
+      "Look at the delivery log to find the timestamp and response code (status of the server's reply).",
+      "Make sure your secure HTTPS URL accepts a signed test event (a security-checked sample message) by replying with a 2xx success code.",
+      "Review how you handle duplicate messages before sending the failed event again."
+    ],
+    "mode": "Saved Gemini example"
+  },
+  "Missing sales dashboard": {
+    "generated": [
+      "Verify which user and report folder are affected by the permission issue.",
+      "Ask the folder owner to check that the user has viewer access and permission to view the underlying data.",
+      "Have the user test the report again once the owner makes changes."
+    ],
+    "mode": "Saved Gemini example"
+  }
+}

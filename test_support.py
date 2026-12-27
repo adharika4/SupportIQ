@@ -42,7 +42,26 @@ class Tests(unittest.TestCase):
     def test_model(self, post):
         for article, route in [("KB-101", "Suggested fix"), ("invented", "Needs info")]:
             post.return_value.json.return_value = {
-                "candidates": [{"content": {"parts": [{"text": json.dumps({"id":article})}]}}]
+                "candidates": [
+                    {
+                        "content": {
+                            "parts": [
+                                {
+                                    "text": json.dumps(
+                                        {
+                                            "id": article,
+                                            "steps": [
+                                                "Check the response.",
+                                                "Pause the sync.",
+                                                "Test once.",
+                                            ],
+                                        }
+                                    )
+                                }
+                            ]
+                        }
+                    }
+                ]
             }
             self.assertEqual(analyze("429", True)["route"], route)
         post.return_value.json.return_value = {}

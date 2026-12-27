@@ -1,3 +1,4 @@
+import Welcome, { Logo } from "./welcome";
 import React, { useState as state, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -115,6 +116,7 @@ function Report({ results }) {
   );
 }
 function App() {
+  const [guide, G] = state("");
   const [data, D] = state(),
     [page, P] = state(0),
     [id, I] = state(),
@@ -199,19 +201,16 @@ function App() {
         ? "Your ticket is flagged for human review. Please share the time the issue began and any redacted error details."
         : doc
           ? "Please try these steps:\n" +
-            doc.steps.map((s, i) => i + 1 + ". " + s).join("\n") +
+            (t.generated || doc.steps)
+              .map((s, i) => i + 1 + ". " + s)
+              .join("\n") +
             "\n\nReference: " +
             doc.id
           : t.reason);
   return (
     <>
       <header>
-        <strong>
-          <span>
-            <Layers />
-          </span>
-          SupportIQ
-        </strong>
+        <Logo />
         <nav>
           {[Inbox, BookOpen, ChartNoAxesColumn].map((Icon, i) => (
             <button
@@ -229,11 +228,14 @@ function App() {
         </nav>
         <aside>
           {window.demoRequest
-            ? "Interactive demo"
+            ? window.profileName || "Guest demo"
             : data.ai
               ? "Gemini configured"
               : "Local mode"}
         </aside>
+        <button className="exit" onClick={() => location.reload()}>
+          {window.profileName ? "Sign out" : "Home"}
+        </button>
       </header>
       {page === 0 ? (
         <main className={mobile ? "mobile" : ""}>
@@ -332,7 +334,7 @@ function App() {
                           ? "Recommended steps"
                           : "Ask the customer"}
                     </h2>
-                    {t.mode !== "Local retrieval" && <span>{t.mode}</span>}
+                    <span>{t.mode}</span>
                   </div>
                   {status(t) === "Escalated" ? (
                     <p>
@@ -344,7 +346,7 @@ function App() {
                   )}
                   {doc && status(t) !== "Escalated" && (
                     <>
-                      <Steps doc={doc} />
+                      <Steps doc={t.generated ? { steps: t.generated } : doc} />
                       <button className="source" onClick={() => M(doc)}>
                         <FileText />
                         Source · {doc.title}
@@ -390,14 +392,28 @@ function App() {
         <section>
           <h1>Knowledge base</h1>
           <p>{docs.length} troubleshooting guides</p>
-          {docs.map((d) => (
-            <details key={d.id}>
-              <summary>
-                {d.id} · {d.title}
-              </summary>
-              <Steps doc={d} />
-            </details>
-          ))}
+          <label className="search">
+            <Search />
+            <input
+              placeholder="Search guides…"
+              value={guide}
+              onChange={(e) => G(e.target.value)}
+            />
+          </label>
+          {docs
+            .filter((d) =>
+              (d.title + " " + d.keywords)
+                .toLowerCase()
+                .includes(guide.toLowerCase()),
+            )
+            .map((d) => (
+              <details key={d.id}>
+                <summary>
+                  {d.id} · {d.title}
+                </summary>
+                <Steps doc={d} />
+              </details>
+            ))}
         </section>
       ) : (
         <Report results={data.results} />
@@ -423,10 +439,13 @@ function App() {
                 <h2>New ticket</h2>
                 <p>
                   Use sample data only.{" "}
-                  {window.demoRequest && "Tickets stay in this tab. "}{" "}
+                  {window.demoRequest &&
+                    (window.profileName
+                      ? "Tickets are saved in this browser. "
+                      : "Tickets stay in this tab. ")}{" "}
                   {data.ai
                     ? "Ticket text may be sent to Gemini."
-                    : "SupportIQ searches the guides for a solution."}
+                    : "New tickets use local guides without live Gemini."}
                 </p>
                 Requester
                 <input name="name" required autoFocus maxLength="60" />
@@ -490,4 +509,8 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")).render(<App />);
+function Root() {
+  const [open, set] = state(false);
+  return open ? <App /> : <Welcome enter={() => set(true)} />;
+}
+createRoot(document.getElementById("root")).render(<Root />);

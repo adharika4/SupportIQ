@@ -11,6 +11,7 @@ with sync_playwright() as p:
         page = browser.new_page(viewport={"width": width, "height": 860})
         page.set_default_timeout(3000)
         page.goto("http://127.0.0.1:8080")
+        page.get_by_text("Open workspace",exact=True).or_(page.get_by_text("Explore demo",exact=True)).click()
 
         def click(s):
             page.get_by_text(s, exact=True).first.click()
@@ -38,6 +39,6 @@ with sync_playwright() as p:
         click("Evaluations")
         page.locator("tbody").wait_for()
         click("Knowledge base")
-        assert page.locator("details").count() == 7
+        assert page.locator("details").count() == 32
         print(width, "passed")
     browser.close()

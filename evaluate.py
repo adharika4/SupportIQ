@@ -1,5 +1,5 @@
 import json, time, sys
-from engine import analyze
+from engine import analyze, extra
 
 cases = [
     ("429 too many requests", 101),
@@ -29,6 +29,9 @@ cases = [
     ("please reset my subscription", 0),
     ("I forgot my username", 0),
 ]
+
+
+cases.extend((q, i) for i, row in enumerate(extra, 108) for q in row[6:])
 
 
 def run(live=False, guarded=True, strict=True):
