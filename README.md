@@ -1,6 +1,6 @@
 # SupportIQ
 
-**Live demo** · <https://supportiq-adharika.onrender.com>
+**Live demo** · <https://supportiq-adharika.onrender.com/>
 
 SupportIQ helps support engineers decide whether to suggest a fix, ask for more details or escalate a ticket. Each suggested fix links to the troubleshooting guide behind it so the engineer can check the advice before replying.
 
