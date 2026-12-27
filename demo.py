@@ -1,6 +1,6 @@
 """Export only synthetic fixtures and the trained TF-IDF weights for static hosting."""
 
-import os, tempfile, json, shutil
+import os, tempfile, json, shutil, sys
 from pathlib import Path
 
 tmp = tempfile.TemporaryDirectory()
@@ -9,7 +9,7 @@ from app import state
 from engine import vectorizer, matrix
 
 data = state()
-data.update(ai=False, sf=False)
+data.update(ai="--hosted" in sys.argv, sf=False)
 examples = json.loads(Path("examples.json").read_text())
 for ticket in data["tickets"]:
     ticket.update(examples.get(ticket["title"], {}))

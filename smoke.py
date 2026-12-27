@@ -26,6 +26,7 @@ with sync_playwright() as p:
         ):
             page.fill(f"[name={field}]", value)
         click("Analyze ticket")
+        page.locator("article h1").get_by_text("Sync stopped",exact=True).wait_for(timeout=50000)
         page.locator(".source").click()
         page.locator(".close").click()
         click("Draft reply")

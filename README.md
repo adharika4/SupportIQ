@@ -1,5 +1,7 @@
 # SupportIQ
 
+[Deploy with live Gemini on Render](DEPLOY.md)
+
 [Try the interactive demo](https://supportiq-adharika.nutmegcacao128.chatgpt.site)
 
 **Explore demo** opens a guest inbox in your tab. **Get started** creates a browser-local workspace. Sign in on the same device and browser to reopen it. Tickets are encrypted with a password-derived key using Web Crypto. Workspace names remain visible. Clearing site data or losing your password means losing access. There is no cloud account or cross-device sync.
@@ -46,4 +48,4 @@ Copy .env.example to .env and fill in your key, or set environment variables in 
 - Run `python -m unittest`, `python evaluate.py` and `python holdout.py`. The second command refreshes static/results.json. With an API key, `python evaluate.py --live` adds a separately labeled model run. Inspect each row's mode for fallbacks.
 - Browser test on Linux with Chromium installed: install playwright via pip, start a separate server with `SUPPORT_DB=smoke.db python -m uvicorn app:app --port 8080`, then run `python smoke.py` in another terminal. It creates sample tickets.
 
-The Python server is a single-user prototype. No authentication, tenant isolation, redaction or encrypted ticket storage. Keep it on localhost. Rule-based risk detection can miss incidents or flag negated statements. Human review remains essential.
+The local SQLite server (`app:app`) is a single-user prototype. No authentication, tenant isolation, redaction or encrypted ticket storage. Keep it on localhost. Rule-based risk detection can miss incidents or flag negated statements. Human review remains essential.

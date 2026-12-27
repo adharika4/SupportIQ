@@ -104,13 +104,26 @@ window.demoRequest = async (path, opts) => {
     ? structuredClone(current.data)
     : JSON.parse(sessionStorage.getItem("supportiq.v2") || "null") ||
       structuredClone(seed);
+  data.ai = seed.ai;
   if (opts) {
     if (path === "/api") {
       const ticket = JSON.parse(opts.body);
+      let analysis;
+      if (seed.ai) {
+        const response = await fetch("/analyze", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-UI": "supportiq" },
+          body: JSON.stringify({ title: ticket.title, body: ticket.body }),
+        });
+        if (!response.ok) return response;
+        analysis = await response.json();
+      } else {
+        analysis = classify(ticket.title + " " + ticket.body);
+      }
       data.tickets.unshift({
         ...ticket,
         id: data.tickets[0].id + 1,
-        ...classify(ticket.title + " " + ticket.body),
+        ...analysis,
       });
     } else {
       const [, , id, action] = path.split("/");
