@@ -27,12 +27,14 @@ flowchart TD
 
 If Gemini is unavailable or returns malformed steps, SupportIQ displays the original guide’s instructions. The [browser demo](https://supportiq-adharika.nutmegcacao128.chatgpt.site) uses local retrieval for new tickets and includes five saved Gemini examples.
 
-## Example ticket
+## How ticket details change the recommendation
 
-> Our nightly sync started returning HTTP 429 after we increased the batch size.
+| Customer report | SupportIQ decision |
+| --- | --- |
+| Our nightly sync started returning HTTP 429 after we increased the batch size. | **Ask for details.** The two closest guides score too similarly to recommend one. |
+| Our nightly API sync started returning HTTP 429 (Too Many Requests) after we increased the batch size. | **Suggest a fix.** The added context points to KB-101, *Handling API rate limits*. |
+| Same API error, with “All users are affected.” | **Escalate.** Widespread impact takes priority over the guide match. |
 
-SupportIQ matches the ticket to **KB-101 · Handling API rate limits**. It suggests checking the `Retry-After` header, pausing the sync and testing one safe request before gradually increasing concurrency.
-
-If the customer adds that **all users are affected**, the incident rule takes priority. SupportIQ flags the ticket for human review instead of suggesting a routine retry.
+For the second ticket, SupportIQ suggests checking the `Retry-After` header, pausing the sync and testing one safe request before gradually increasing concurrency.
 
 The engineer can edit and copy a reply, escalate the ticket or mark it resolved. The local app stores tickets in SQLite and can create a Salesforce Case after the engineer confirms.
