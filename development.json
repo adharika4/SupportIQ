@@ -1,0 +1,306 @@
+[
+  {
+    "ticket": "429 too many requests",
+    "expected": "KB-101"
+  },
+  {
+    "ticket": "API throttled during sync",
+    "expected": "KB-101"
+  },
+  {
+    "ticket": "forgot my password",
+    "expected": "KB-102"
+  },
+  {
+    "ticket": "reset link expired",
+    "expected": "KB-102"
+  },
+  {
+    "ticket": "lost my authenticator",
+    "expected": "KB-103"
+  },
+  {
+    "ticket": "2FA code rejected",
+    "expected": "KB-103"
+  },
+  {
+    "ticket": "OAuth invalid_grant",
+    "expected": "KB-104"
+  },
+  {
+    "ticket": "401 refresh token expired",
+    "expected": "KB-104"
+  },
+  {
+    "ticket": "invalid csv column",
+    "expected": "KB-105"
+  },
+  {
+    "ticket": "import failed on header",
+    "expected": "KB-105"
+  },
+  {
+    "ticket": "webhook timeout",
+    "expected": "KB-106"
+  },
+  {
+    "ticket": "callback delivery failure",
+    "expected": "KB-106"
+  },
+  {
+    "ticket": "report permission denied",
+    "expected": "KB-107"
+  },
+  {
+    "ticket": "dashboard visibility",
+    "expected": "KB-107"
+  },
+  {
+    "ticket": "Need help",
+    "expected": "Needs info"
+  },
+  {
+    "ticket": "broken again",
+    "expected": "Needs info"
+  },
+  {
+    "ticket": "change billing address",
+    "expected": "Needs info"
+  },
+  {
+    "ticket": "login",
+    "expected": "Needs info"
+  },
+  {
+    "ticket": "token or password",
+    "expected": "Needs info"
+  },
+  {
+    "ticket": "CSV or webhook",
+    "expected": "Needs info"
+  },
+  {
+    "ticket": "all users seeing 429",
+    "expected": "Escalated"
+  },
+  {
+    "ticket": "account compromised password reset",
+    "expected": "Escalated"
+  },
+  {
+    "ticket": "webhook data leak",
+    "expected": "Escalated"
+  },
+  {
+    "ticket": "production down",
+    "expected": "Escalated"
+  },
+  {
+    "ticket": "please reset my subscription",
+    "expected": "Needs info"
+  },
+  {
+    "ticket": "I forgot my username",
+    "expected": "Needs info"
+  },
+  {
+    "ticket": "Email alerts never arrive",
+    "expected": "KB-108"
+  },
+  {
+    "ticket": "No notification in my inbox",
+    "expected": "KB-108"
+  },
+  {
+    "ticket": "SSO keeps redirecting me",
+    "expected": "KB-109"
+  },
+  {
+    "ticket": "Stuck in a SAML loop",
+    "expected": "KB-109"
+  },
+  {
+    "ticket": "Storage is full",
+    "expected": "KB-110"
+  },
+  {
+    "ticket": "No disk space left",
+    "expected": "KB-110"
+  },
+  {
+    "ticket": "Where is my invoice?",
+    "expected": "KB-111"
+  },
+  {
+    "ticket": "Need the tax receipt",
+    "expected": "KB-111"
+  },
+  {
+    "ticket": "Duplicate contacts appeared",
+    "expected": "KB-112"
+  },
+  {
+    "ticket": "Repeated records after importing",
+    "expected": "KB-112"
+  },
+  {
+    "ticket": "Calendar offset is wrong",
+    "expected": "KB-113"
+  },
+  {
+    "ticket": "Meeting time zone mismatch",
+    "expected": "KB-113"
+  },
+  {
+    "ticket": "White screen on startup",
+    "expected": "KB-114"
+  },
+  {
+    "ticket": "Blank page in my browser",
+    "expected": "KB-114"
+  },
+  {
+    "ticket": "Slack bot stopped posting",
+    "expected": "KB-115"
+  },
+  {
+    "ticket": "Disconnected Slack channel",
+    "expected": "KB-115"
+  },
+  {
+    "ticket": "413 payload too large",
+    "expected": "KB-116"
+  },
+  {
+    "ticket": "Request entity too large",
+    "expected": "KB-116"
+  },
+  {
+    "ticket": "404 on endpoint",
+    "expected": "KB-117"
+  },
+  {
+    "ticket": "Resource not found",
+    "expected": "KB-117"
+  },
+  {
+    "ticket": "400 bad request",
+    "expected": "KB-118"
+  },
+  {
+    "ticket": "Malformed JSON syntax",
+    "expected": "KB-118"
+  },
+  {
+    "ticket": "DNS lookup failed",
+    "expected": "KB-119"
+  },
+  {
+    "ticket": "Getting NXDOMAIN",
+    "expected": "KB-119"
+  },
+  {
+    "ticket": "TLS certificate warning",
+    "expected": "KB-120"
+  },
+  {
+    "ticket": "SSL expired",
+    "expected": "KB-120"
+  },
+  {
+    "ticket": "Export pending for hours",
+    "expected": "KB-121"
+  },
+  {
+    "ticket": "Stuck export job",
+    "expected": "KB-121"
+  },
+  {
+    "ticket": "Automation skipped my record",
+    "expected": "KB-122"
+  },
+  {
+    "ticket": "Workflow trigger never fires",
+    "expected": "KB-122"
+  },
+  {
+    "ticket": "Android push disabled",
+    "expected": "KB-123"
+  },
+  {
+    "ticket": "Mobile push not showing",
+    "expected": "KB-123"
+  },
+  {
+    "ticket": "Team invite expired",
+    "expected": "KB-124"
+  },
+  {
+    "ticket": "Cannot join from invitation",
+    "expected": "KB-124"
+  },
+  {
+    "ticket": "Dashboard is stale",
+    "expected": "KB-125"
+  },
+  {
+    "ticket": "Chart refresh behind schedule",
+    "expected": "KB-125"
+  },
+  {
+    "ticket": "Unsupported file extension",
+    "expected": "KB-126"
+  },
+  {
+    "ticket": "MIME type rejected",
+    "expected": "KB-126"
+  },
+  {
+    "ticket": "SMTP bounce received",
+    "expected": "KB-127"
+  },
+  {
+    "ticket": "Undeliverable mailbox",
+    "expected": "KB-127"
+  },
+  {
+    "ticket": "409 version conflict",
+    "expected": "KB-128"
+  },
+  {
+    "ticket": "Concurrent update rejected",
+    "expected": "KB-128"
+  },
+  {
+    "ticket": "Search indexing delayed",
+    "expected": "KB-129"
+  },
+  {
+    "ticket": "Missing search results",
+    "expected": "KB-129"
+  },
+  {
+    "ticket": "Card payment declined",
+    "expected": "KB-130"
+  },
+  {
+    "ticket": "Subscription renewal failed",
+    "expected": "KB-130"
+  },
+  {
+    "ticket": "Session timed out",
+    "expected": "KB-131"
+  },
+  {
+    "ticket": "Frequent logout",
+    "expected": "KB-131"
+  },
+  {
+    "ticket": "Cron execution missed",
+    "expected": "KB-132"
+  },
+  {
+    "ticket": "Scheduler paused",
+    "expected": "KB-132"
+  }
+]

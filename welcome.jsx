@@ -208,7 +208,7 @@ export default function Welcome({ enter }) {
       <div className="features">
         {[
           [Inbox, "Review the ticket", "See the issue and who it affects."],
-          [BookOpen, "Check the source", "Search 32 troubleshooting guides."],
+          [BookOpen, "Check the source", "Compare each fix with its guide."],
           [FileCheck2, "Prepare a reply", "Edit each response before sharing."],
         ].map(([Icon, title, desc]) => (
           <div key={title}>

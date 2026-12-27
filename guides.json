@@ -1,0 +1,357 @@
+[
+  {
+    "id": "KB-101",
+    "category": "API",
+    "title": "Handling API rate limits",
+    "keywords": "429 too many requests rate limit exceeded throttled api quota bulk sync",
+    "steps": [
+      "Check the response for HTTP 429 and the Retry-After header.",
+      "Pause the sync for the indicated interval. If absent, use exponential backoff with jitter.",
+      "Retry one idempotent request before gradually increasing concurrency."
+    ]
+  },
+  {
+    "id": "KB-102",
+    "category": "Access",
+    "title": "Resetting a forgotten password",
+    "keywords": "forgot password reset link expired locked out login sign in",
+    "steps": [
+      "Request a new password reset from the sign-in page.",
+      "Check spam and open only the newest link in the same browser.",
+      "If the link still fails, request identity verification from your administrator."
+    ],
+    "procedural": true
+  },
+  {
+    "id": "KB-103",
+    "category": "Access",
+    "title": "Restoring authenticator access",
+    "keywords": "mfa 2fa authenticator verification code lost phone two factor login",
+    "steps": [
+      "Check that the device clock is set to automatic.",
+      "Try a previously enrolled backup method if available.",
+      "If locked out, contact your administrator for verified recovery. Never share a code."
+    ]
+  },
+  {
+    "id": "KB-104",
+    "category": "Integration",
+    "title": "Reconnecting OAuth apps",
+    "keywords": "oauth invalid_grant expired token 401 unauthorized integration connection refresh",
+    "steps": [
+      "Confirm the connected app points to the correct environment.",
+      "Have the integration owner reauthorize through the official OAuth flow.",
+      "Test a read-only request and record the status code without tokens."
+    ]
+  },
+  {
+    "id": "KB-105",
+    "category": "Data",
+    "title": "Fixing CSV import errors",
+    "keywords": "csv upload import failed invalid column header encoding rows mapping spreadsheet columns map",
+    "steps": [
+      "Save a copy as UTF-8 CSV with unique column names.",
+      "Map all required fields and check the first rejected row.",
+      "Validate a small sample in a sandbox before importing the full file."
+    ],
+    "procedural": true
+  },
+  {
+    "id": "KB-106",
+    "category": "Delivery",
+    "title": "Diagnosing webhook failures",
+    "keywords": "webhook callback delivery failure endpoint timeout retries",
+    "steps": [
+      "Inspect the delivery log for a timestamp and response code.",
+      "Confirm the HTTPS endpoint acknowledges a valid signed test event with a 2xx response.",
+      "Check duplicate handling before replaying a failed event."
+    ]
+  },
+  {
+    "id": "KB-107",
+    "category": "Permissions",
+    "title": "Checking report visibility",
+    "keywords": "permission denied insufficient privileges report dashboard folder missing visibility view access viewer",
+    "steps": [
+      "Confirm the affected user and report folder.",
+      "Ask the folder owner to verify viewer access and underlying object permissions.",
+      "Retest with the affected user after approved changes."
+    ]
+  },
+  {
+    "id": "KB-108",
+    "category": "Email",
+    "title": "Missing notification emails",
+    "keywords": "notification emails mail inbox spam alerts not arriving email alert",
+    "steps": [
+      "Check the notification preferences for this event.",
+      "Search spam and quarantine for the sender.",
+      "Trigger a test alert and record its delivery time."
+    ]
+  },
+  {
+    "id": "KB-109",
+    "category": "Access",
+    "title": "Single sign-on redirect loop",
+    "keywords": "sso saml redirect loop identity provider signin redirecting SSO",
+    "steps": [
+      "Try signing in from a private window.",
+      "Ask the identity administrator to compare the SAML reply URL with the application settings.",
+      "Collect the sign-in event ID if the loop continues."
+    ]
+  },
+  {
+    "id": "KB-110",
+    "category": "Storage",
+    "title": "Full storage quota",
+    "keywords": "storage disk space full capacity files limit",
+    "steps": [
+      "Check storage usage by file type.",
+      "Identify large files and confirm the retention policy with their owners.",
+      "Ask the administrator to arrange more capacity if needed."
+    ]
+  },
+  {
+    "id": "KB-111",
+    "category": "Billing",
+    "title": "Downloading an invoice",
+    "keywords": "billing invoice receipt pdf download tax",
+    "steps": [
+      "Confirm the workspace and billing period.",
+      "Ask a billing administrator to open invoice history.",
+      "Download the matching PDF and check the invoice number."
+    ],
+    "procedural": true
+  },
+  {
+    "id": "KB-112",
+    "category": "Data",
+    "title": "Duplicate contacts",
+    "keywords": "duplicate contacts deduplication repeated records merge",
+    "steps": [
+      "Compare the record IDs and source systems.",
+      "Check the import matching key against a sample.",
+      "Ask the data owner to review proposed merges before changing records."
+    ]
+  },
+  {
+    "id": "KB-113",
+    "category": "Calendar",
+    "title": "Incorrect meeting times",
+    "keywords": "calendar meeting timezone time zone daylight saving offset",
+    "steps": [
+      "Check the calendar time zone and device clock.",
+      "Compare the organizer’s time zone with the event details.",
+      "Create a test meeting to verify the displayed time."
+    ]
+  },
+  {
+    "id": "KB-114",
+    "category": "Browser",
+    "title": "Blank page after loading",
+    "keywords": "blank white screen page browser cache extensions",
+    "steps": [
+      "Open the page in a private window.",
+      "If it works, test browser extensions individually.",
+      "Record the browser version and affected page for support."
+    ]
+  },
+  {
+    "id": "KB-115",
+    "category": "Integration",
+    "title": "Slack channel disconnected",
+    "keywords": "slack channel bot integration disconnected messages",
+    "steps": [
+      "Confirm the connected Slack workspace.",
+      "Check whether the app is a member of the target channel.",
+      "Ask the workspace owner to reconnect the app if authorization expired."
+    ]
+  },
+  {
+    "id": "KB-116",
+    "category": "API",
+    "title": "Payload exceeds request size",
+    "keywords": "413 payload entity large request size attachment",
+    "steps": [
+      "Check the serialized request size against the endpoint limit.",
+      "Split the payload into smaller supported batches.",
+      "Send one small test batch and confirm its response."
+    ]
+  },
+  {
+    "id": "KB-117",
+    "category": "API",
+    "title": "Resource not found",
+    "keywords": "404 endpoint route resource not found path",
+    "steps": [
+      "Check the base URL and API version.",
+      "Verify the resource ID in the intended environment.",
+      "Retry a read-only request with a known valid resource."
+    ]
+  },
+  {
+    "id": "KB-118",
+    "category": "API",
+    "title": "Invalid JSON request",
+    "keywords": "400 malformed json syntax bad request parse",
+    "steps": [
+      "Validate the JSON structure locally with sample values.",
+      "Compare required fields and types with the endpoint schema.",
+      "Check the Content-Type header before testing again."
+    ]
+  },
+  {
+    "id": "KB-119",
+    "category": "Network",
+    "title": "DNS lookup failure",
+    "keywords": "dns hostname domain nxdomain lookup resolution NXDOMAIN",
+    "steps": [
+      "Verify the hostname spelling.",
+      "Ask the network team to check DNS records and recent changes.",
+      "Retest name resolution from an approved network."
+    ]
+  },
+  {
+    "id": "KB-120",
+    "category": "Network",
+    "title": "Certificate expired",
+    "keywords": "ssl tls certificate expired https warning",
+    "steps": [
+      "Check the device clock and exact hostname.",
+      "Ask the domain owner to inspect certificate expiry and chain validity.",
+      "Retry after renewal without bypassing browser warnings."
+    ]
+  },
+  {
+    "id": "KB-121",
+    "category": "Data",
+    "title": "Export taking too long",
+    "keywords": "export stuck pending queue job download",
+    "steps": [
+      "Check the export job status before resubmitting.",
+      "Try a smaller date range for a separate test.",
+      "Share the job ID and elapsed time with support."
+    ]
+  },
+  {
+    "id": "KB-122",
+    "category": "Automation",
+    "title": "Workflow rule skipped",
+    "keywords": "workflow trigger skipped automation condition rules",
+    "steps": [
+      "Check the workflow version and activation state.",
+      "Compare the input record with the trigger conditions.",
+      "Test a matching sample in a sandbox and review the execution log."
+    ]
+  },
+  {
+    "id": "KB-123",
+    "category": "Mobile",
+    "title": "Push notifications disabled",
+    "keywords": "mobile push notifications android ios phone disabled",
+    "steps": [
+      "Check app notifications in the device settings.",
+      "Verify the app’s alert preferences and focus mode.",
+      "Send a test alert while the app is in the background."
+    ]
+  },
+  {
+    "id": "KB-124",
+    "category": "Access",
+    "title": "Invitation link expired",
+    "keywords": "invitation invite expired join team workspace",
+    "steps": [
+      "Confirm the invited account and workspace.",
+      "Ask the workspace administrator for a fresh invitation.",
+      "Open the latest invite while signed in to the invited account."
+    ]
+  },
+  {
+    "id": "KB-125",
+    "category": "Reports",
+    "title": "Stale dashboard data",
+    "keywords": "dashboard stale outdated refresh schedule cache chart",
+    "steps": [
+      "Check the dashboard’s last refresh time.",
+      "Compare the report filters and the source update time.",
+      "Request a refresh from the dashboard owner and recheck the chart."
+    ]
+  },
+  {
+    "id": "KB-126",
+    "category": "Files",
+    "title": "Unsupported file format",
+    "keywords": "unsupported file format extension mime type attachment",
+    "steps": [
+      "Compare the file type with the supported format list.",
+      "Export a copy from the original application in a supported format.",
+      "Test the copy without changing the original file."
+    ]
+  },
+  {
+    "id": "KB-127",
+    "category": "Email",
+    "title": "Bounced outbound mail",
+    "keywords": "smtp bounce rejected recipient mailbox undeliverable",
+    "steps": [
+      "Read the redacted SMTP response code.",
+      "Verify the recipient address through an approved contact channel.",
+      "Ask the mail administrator to investigate persistent bounces."
+    ]
+  },
+  {
+    "id": "KB-128",
+    "category": "Integration",
+    "title": "Sync conflict",
+    "keywords": "409 conflict concurrent update sync version mismatch",
+    "steps": [
+      "Retrieve the latest record and version.",
+      "Compare conflicting fields with the proposed changes.",
+      "Ask the record owner to reconcile differences before retrying."
+    ]
+  },
+  {
+    "id": "KB-129",
+    "category": "Search",
+    "title": "Search index delayed",
+    "keywords": "search index indexing missing results query",
+    "steps": [
+      "Clear search filters and check the exact record title.",
+      "Confirm the record opens directly with the same account.",
+      "Ask the administrator to check indexing status."
+    ]
+  },
+  {
+    "id": "KB-130",
+    "category": "Billing",
+    "title": "Failed subscription payment",
+    "keywords": "payment declined card renewal subscription failed",
+    "steps": [
+      "Check the payment status before retrying.",
+      "Ask the billing owner to review the payment method in the secure billing portal.",
+      "Contact the issuer if the decline persists. Never send card details in a ticket."
+    ]
+  },
+  {
+    "id": "KB-131",
+    "category": "Access",
+    "title": "Session ends early",
+    "keywords": "session timed out inactivity logout frequent signed out",
+    "steps": [
+      "Compare the elapsed idle time with the organization’s session policy.",
+      "Check whether the browser blocks required session cookies.",
+      "Share the sign-out time with the administrator for review."
+    ]
+  },
+  {
+    "id": "KB-132",
+    "category": "Automation",
+    "title": "Scheduled job did not run",
+    "keywords": "scheduled job cron execution missed scheduler paused",
+    "steps": [
+      "Check whether the schedule is active.",
+      "Compare the configured time zone with the expected run time.",
+      "Review the last run log before considering a rerun."
+    ]
+  }
+]

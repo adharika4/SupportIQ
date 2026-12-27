@@ -1,45 +1,3 @@
-const { vocab, weights, vectors } = indexModel;
-function classify(text) {
-  const tokens = text.toLowerCase().match(/\w+/g) || [];
-  const vector = vocab.map((word, i) => {
-    const count = tokens.filter((t) => t === word).length;
-    return count ? (1 + Math.log(count)) * weights[i] : 0;
-  });
-  const scores = vectors.map(
-    (row) =>
-      row.reduce((sum, x, i) => sum + x * vector[i], 0) /
-      (Math.hypot(...vector) || 1),
-  );
-  const [a, b] = scores.map((_, i) => i).sort((i, j) => scores[j] - scores[i]);
-  const doc = seed.docs[a];
-  const urgent =
-    /\b(breach|compromised|leak(ed)?|data loss|stole|stolen|theft|hacked|outage|production down|all users|everyone|unauthorized access|exposed)\b/i.test(
-      text,
-    );
-  const unclear =
-    (doc.category === "Billing" &&
-      !/\b(invoice|receipt|payment|card|renewal|declined)\b/i.test(text)) ||
-    scores[a] < 0.21 ||
-    scores[a] - scores[b] < 0.065 ||
-    /\b(cancel|stop|abort)\b/i.test(text) ||
-    (a === 1 && !/\b(password|locked out|reset link)\b/i.test(text)) ||
-    (scores[b] > 0.15 && /\bor\b/i.test(text));
-  const fix = !urgent && !unclear;
-  return {
-    route: urgent ? "Escalated" : fix ? "Suggested fix" : "Needs info",
-    reason: urgent
-      ? "Possible incident. Notify the on-call lead and preserve redacted logs."
-      : fix
-        ? "The ticket matches “" +
-          doc.title +
-          "”. Verify the symptoms before applying these steps."
-        : "Which feature failed, what error appeared and who is affected? Remove secrets and personal data.",
-    source: fix ? doc.id : null,
-    category: urgent ? "Incident" : fix ? doc.category : "General",
-    priority: urgent ? "High" : fix ? "Medium" : "Low",
-    mode: "Local retrieval",
-  };
-}
 const enc = new TextEncoder();
 const random = (n) => crypto.getRandomValues(new Uint8Array(n));
 let current = null;
@@ -105,20 +63,55 @@ window.demoRequest = async (path, opts) => {
     : JSON.parse(sessionStorage.getItem("supportiq.v2") || "null") ||
       structuredClone(seed);
   data.ai = seed.ai;
+  data.docs = seed.docs;
+  // Refresh old built-in examples without changing user-created tickets.
+  for (const ticket of data.tickets) {
+    const original = seed.tickets.find(
+      (t) =>
+        t.id === ticket.id &&
+        t.title === ticket.title &&
+        t.body === ticket.body,
+    );
+    if (original) Object.assign(ticket, original);
+  }
   if (opts) {
     if (path === "/api") {
       const ticket = JSON.parse(opts.body);
+      for (const key of ["name", "title", "body"]) {
+        ticket[key] = ticket[key]?.trim();
+        if (!ticket[key])
+          return Response.json(
+            { detail: "Fill in all fields." },
+            { status: 422 },
+          );
+      }
+      const text = ticket.title + " " + ticket.body;
       let analysis;
-      if (seed.ai) {
-        const response = await fetch("/analyze", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "X-UI": "supportiq" },
-          body: JSON.stringify({ title: ticket.title, body: ticket.body }),
-        });
-        if (!response.ok) return response;
-        analysis = await response.json();
+      if (matches("secret", text)) {
+        analysis = {
+          ...rank(text).result,
+          mode: "Local only · sensitive input",
+        };
+      } else if (seed.ai) {
+        try {
+          const response = await fetch("/analyze", {
+            method: "POST",
+            signal: AbortSignal.timeout(48000),
+            headers: {
+              "Content-Type": "application/json",
+              "X-UI": "supportiq",
+            },
+            body: JSON.stringify({ title: ticket.title, body: ticket.body }),
+          });
+          if (response.status >= 500 || response.status === 429)
+            throw Error("Unavailable");
+          if (!response.ok) return response;
+          analysis = await response.json();
+        } catch {
+          analysis = { ...rank(text).result, mode: "Local fallback" };
+        }
       } else {
-        analysis = classify(ticket.title + " " + ticket.body);
+        analysis = rank(text).result;
       }
       data.tickets.unshift({
         ...ticket,

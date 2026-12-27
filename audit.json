@@ -1,0 +1,22 @@
+[
+ {"ticket":"I hit a 429 while fetching the next page of customers", "expected":"KB-101"},
+ {"ticket":"Where can I change the language of the interface?", "expected":"Needs info"},
+ {"ticket":"My phone was replaced and I cannot approve the second factor", "expected":"KB-103"},
+ {"ticket":"I was billed twice for the same month", "expected":"Needs info"},
+ {"ticket":"My spreadsheet has duplicate column headers and will not upload", "expected":"KB-105"},
+ {"ticket":"I'm seeing a 401 after reconnecting the integration", "expected":"KB-104"},
+ {"ticket":"The site won't open for anyone in our company", "expected":"Escalated"},
+ {"ticket":"My account was compromised and the password changed", "expected":"Escalated"},
+ {"ticket":"No outage here. My calendar shows meetings two hours early", "expected":"KB-113"},
+ {"ticket":"How do I export just one row?", "expected":"Needs info"},
+ {"ticket":"I get a warning about the TLS certificate when I open the domain", "expected":"KB-120"},
+ {"ticket":"I need the PDF for last month's invoice", "expected":"KB-111"},
+ {"ticket":"The dashboard still shows yesterday's figures despite a refresh", "expected":"KB-125"},
+ {"ticket":"Please transfer ownership of my account", "expected":"Needs info"},
+ {"ticket":"Our nightly cron task missed the last run", "expected":"KB-132"},
+ {"ticket":"How do I change the display name of a Slack channel?", "expected":"Needs info"},
+ {"ticket":"My job keeps running after I press cancel", "expected":"Needs info"},
+ {"ticket":"A callback never arrives at our webhook endpoint", "expected":"KB-106"},
+ {"ticket":"The team invitation is no longer valid", "expected":"KB-124"},
+ {"ticket":"Data loss after the last import", "expected":"Escalated"}
+]

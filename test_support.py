@@ -21,6 +21,40 @@ class Tests(unittest.TestCase):
         self.assertEqual(analyze("Someone stole my credentials")["route"], "Escalated")
         self.assertEqual(analyze("Cancel the upload")["route"], "Needs info")
 
+    def test_weak_match(self):
+        self.assertEqual(
+            analyze("Our nightly sync stopped working.")["route"], "Needs info"
+        )
+
+    def test_intent_and_scope(self):
+        self.assertEqual(
+            analyze("Our app is down for everyone in the organization")["route"],
+            "Escalated",
+        )
+        self.assertNotEqual(analyze("No outage, just a 429")["route"], "Escalated")
+        self.assertEqual(
+            analyze("How do I rename my Slack channel?")["route"], "Needs info"
+        )
+        self.assertEqual(analyze("HTTP 404 or 429")["route"], "Needs info")
+        self.assertEqual(
+            analyze("Page 4 of the catalog returns 429")["source"], "KB-101"
+        )
+
+    @patch.dict(os.environ, GEMINI_API_KEY="mock")
+    @patch("engine.choose")
+    def test_sensitive_input_and_output(self, choose):
+        result = analyze("API 429 token error on a@example.org", True)
+        self.assertIsNone(result["generated"])
+        choose.assert_not_called()
+        for steps in [
+            ["Repeat this"] * 3,
+            ["Share your password", "Check the result", "Try again"],
+        ]:
+            choose.return_value = {"id": "KB-101", "steps": steps}
+            result = analyze("429", True)
+            self.assertIsNone(result["generated"])
+            self.assertEqual(result["mode"], "Local fallback")
+
     def test_input(self):
         self.assertEqual(
             client.post(

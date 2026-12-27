@@ -51,33 +51,37 @@ function Steps({ doc }) {
   );
 }
 function Report({ results }) {
-  const [key, K] = state("Guarded retrieval"),
-    rows = results[key];
+  const [key, K] = state("Routing audit");
+  const rows = results[key] || Object.values(results)[0];
+  const misses = rows.filter((r) => r.actual !== r.expected);
   return (
     <section>
-      <h1>How well did routing work?</h1>
+      <h1>Routing evaluations</h1>
       <p>
-        We checked whether SupportIQ chose the expected article, asked for more
-        information or flagged the ticket for review.
+        Each synthetic ticket has an expected guide or action. The build runs
+        these examples through the local search and routing rules. This checks
+        routing, not the quality of Gemini’s writing.
       </p>
       <div className="panel">
-        <h2>9 of 12 correct on the first run</h2>
+        <h2>
+          {rows.length - misses.length} of {rows.length} matched the expected
+          decision
+        </h2>
         <p>
-          The system missed a report of stolen credentials and suggested upload
-          instructions to someone trying to cancel an upload. After two rule
-          changes, 11 of the same 12 examples matched.
+          {key === "Routing audit"
+            ? "New phrasing and requests outside the guides. These examples have since informed fixes."
+            : key === "Additional tickets"
+              ? "Earlier regression tests covering paraphrases and incidents."
+              : "Development examples used to adjust the rules. These results do not measure accuracy on real customers."}
         </p>
-        <p>
-          One case remains open. For “How do I map spreadsheet columns?”, the
-          system asked for details instead of suggesting the CSV guide.
-        </p>
+        {misses.length > 0 && (
+          <p>
+            Example mismatch — “{misses[0].ticket}” returned {misses[0].actual}.
+            Expected {misses[0].expected}.
+          </p>
+        )}
       </div>
-      <h2 style={{ marginTop: 32 }}>Development checks</h2>
-      <p>
-        We used these {rows.length} sample tickets to adjust the rules. Matching
-        all of them does not establish real-world accuracy or measure Gemini’s
-        performance.
-      </p>
+      <h2 style={{ marginTop: 28, marginBottom: 16 }}>Compare test runs</h2>
       <div className="row">
         {Object.keys(results).map((k) => (
           <button
@@ -86,7 +90,7 @@ function Report({ results }) {
             onClick={() => K(k)}
           >
             {k} · {results[k].filter((r) => r.actual === r.expected).length}/
-            {rows.length}
+            {results[k].length}
           </button>
         ))}
       </div>
@@ -99,17 +103,19 @@ function Report({ results }) {
           </tr>
         </thead>
         <tbody>
-          {rows.map((r) => (
-            <tr
-              key={r.ticket}
-              className={r.expected !== r.actual ? "fail" : ""}
-            >
-              <td>{r.ticket}</td>
-              <td>{r.expected}</td>
-              <td>{r.actual}</td>
-              <td>{r.ms}</td>
-            </tr>
-          ))}
+          {[...misses, ...rows.filter((r) => r.expected === r.actual)].map(
+            (r) => (
+              <tr
+                key={r.ticket}
+                className={r.expected !== r.actual ? "fail" : ""}
+              >
+                <td>{r.ticket}</td>
+                <td>{r.expected}</td>
+                <td>{r.actual}</td>
+                <td>{r.ms}</td>
+              </tr>
+            ),
+          )}
         </tbody>
       </table>
     </section>
@@ -197,7 +203,7 @@ function App() {
     "Hi " +
       t.name.split(" ")[0] +
       ",\n\n" +
-      (status(t) === "Escalated"
+      (status(t) === "Escalated" || t.route === "Escalated"
         ? "Your ticket is flagged for human review. Please share the time the issue began and any redacted error details."
         : doc
           ? "Please try these steps:\n" +
@@ -328,7 +334,7 @@ function App() {
                   <div className="row">
                     <h2>
                       <BookOpen />
-                      {status(t) === "Escalated"
+                      {status(t) === "Escalated" || t.route === "Escalated"
                         ? "Human review requested"
                         : doc
                           ? "Recommended steps"
@@ -336,7 +342,7 @@ function App() {
                     </h2>
                     <span>{t.mode}</span>
                   </div>
-                  {status(t) === "Escalated" ? (
+                  {status(t) === "Escalated" || t.route === "Escalated" ? (
                     <p>
                       Review the impact and collect redacted logs before
                       proceeding.
@@ -344,16 +350,20 @@ function App() {
                   ) : (
                     !doc && <p>{t.reason}</p>
                   )}
-                  {doc && status(t) !== "Escalated" && (
-                    <>
-                      <Steps doc={t.generated ? { steps: t.generated } : doc} />
-                      <button className="source" onClick={() => M(doc)}>
-                        <FileText />
-                        Source · {doc.title}
-                        <ChevronRight />
-                      </button>
-                    </>
-                  )}
+                  {doc &&
+                    status(t) !== "Escalated" &&
+                    t.route !== "Escalated" && (
+                      <>
+                        <Steps
+                          doc={t.generated ? { steps: t.generated } : doc}
+                        />
+                        <button className="source" onClick={() => M(doc)}>
+                          <FileText />
+                          Source · {doc.title}
+                          <ChevronRight />
+                        </button>
+                      </>
+                    )}
                 </div>
                 <div className="actions">
                   <button className="primary" onClick={() => M("reply")}>
@@ -444,7 +454,7 @@ function App() {
                       ? "Tickets are saved in this browser. "
                       : "Tickets stay in this tab. ")}{" "}
                   {data.ai
-                    ? "Ticket text may be sent to Gemini."
+                    ? "The subject and description may go to Gemini. Leave out private details."
                     : "New tickets use local guides without live Gemini."}
                 </p>
                 Requester

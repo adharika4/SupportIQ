@@ -6,13 +6,15 @@ SupportIQ helps support engineers decide whether to suggest a fix, ask for more 
 
 ![SupportIQ inbox showing an HTTP 429 ticket, recommended steps and the source guide](inbox.png)
 
+Choose **Explore demo → New ticket** to try live Gemini with sample data. Eligible ticket subjects and descriptions go to Gemini. The starter tickets use local retrieval.
+
 ## System architecture
 
-The Python backend uses retrieval-augmented generation (RAG). It searches 32 troubleshooting guides before asking Gemini to draft a response.
+SupportIQ uses retrieval-augmented generation (RAG). It ranks 32 troubleshooting guides by TF-IDF similarity, gives extra weight to recognized error codes and sends the two closest guides to Gemini when the match is clear.
 
 ```mermaid
 flowchart TD
-    A[React ticket inbox] --> B[FastAPI analysis endpoint]
+    A[React ticket inbox] --> B[Server-side ticket analysis]
     B --> C[TF-IDF and cosine similarity]
     K[(32 troubleshooting guides)] --> C
     C --> D{Routing rules}
@@ -25,13 +27,13 @@ flowchart TD
     I --> J[Engineer reviews and edits reply]
 ```
 
-If Gemini is unavailable or returns malformed steps, SupportIQ displays the original guide’s instructions. The [browser demo](https://supportiq-adharika.nutmegcacao128.chatgpt.site) uses local retrieval for new tickets and includes five saved Gemini examples.
+If Gemini is unavailable or returns malformed steps, SupportIQ displays the original guide’s instructions. The public demo runs on a JavaScript worker. The Python version uses FastAPI. Both use the same guide library, vocabulary, weights and routing policy.
 
 ## How ticket details change the recommendation
 
 | Customer report | SupportIQ decision |
 | --- | --- |
-| Our nightly sync started returning HTTP 429 after we increased the batch size. | **Ask for details.** The two closest guides score too similarly to recommend one. |
+| Our nightly sync stopped working. | **Ask for details.** There is too little information to identify the cause. |
 | Our nightly API sync started returning HTTP 429 (Too Many Requests) after we increased the batch size. | **Suggest a fix.** The added context points to KB-101, *Handling API rate limits*. |
 | Same API error, with “All users are affected.” | **Escalate.** Widespread impact takes priority over the guide match. |
 
