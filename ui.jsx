@@ -54,10 +54,28 @@ function Report({ results }) {
     rows = results[key];
   return (
     <section>
-      <h1>Evaluations</h1>
+      <h1>How well did routing work?</h1>
       <p>
-        Saved results on {rows.length} synthetic tickets. A pass requires the
-        expected article or routing decision.
+        We checked whether SupportIQ chose the expected article, asked for more
+        information or flagged the ticket for review.
+      </p>
+      <div className="panel">
+        <h2>9 of 12 correct on the first run</h2>
+        <p>
+          The system missed a report of stolen credentials and suggested upload
+          instructions to someone trying to cancel an upload. After two rule
+          changes, 11 of the same 12 examples matched.
+        </p>
+        <p>
+          One case remains open. For “How do I map spreadsheet columns?”, the
+          system asked for details instead of suggesting the CSV guide.
+        </p>
+      </div>
+      <h2 style={{ marginTop: 32 }}>Development checks</h2>
+      <p>
+        We used these {rows.length} sample tickets to adjust the rules. Matching
+        all of them does not establish real-world accuracy or measure Gemini’s
+        performance.
       </p>
       <div className="row">
         {Object.keys(results).map((k) => (
@@ -211,12 +229,11 @@ function App() {
         </nav>
         <aside>
           {window.demoRequest
-            ? "Browser demo"
+            ? "Interactive demo"
             : data.ai
               ? "Gemini configured"
               : "Local mode"}
         </aside>
-        <i>JD</i>
       </header>
       {page === 0 ? (
         <main className={mobile ? "mobile" : ""}>
@@ -224,7 +241,7 @@ function App() {
             <div className="controls">
               <div className="row">
                 <h1>
-                  Inbox <em>{tickets.length}</em>
+                  Tickets <em>{visible.length}</em>
                 </h1>
                 <button className="primary" onClick={() => M("new")}>
                   <Plus />
@@ -264,7 +281,6 @@ function App() {
                   H(true);
                 }}
               >
-                <Avatar name={a.name} />
                 <div>
                   <div className="row">
                     {a.name}
@@ -302,30 +318,47 @@ function App() {
                   />
                   {t.priority} priority
                 </div>
-                <p className="body">{t.body}</p>
+                <div className="message">
+                  <h3>Customer message</h3>
+                  <p className="body">{t.body}</p>
+                </div>
                 <div className="panel">
                   <div className="row">
                     <h2>
-                      <Sparkles />
-                      Agent analysis
+                      <BookOpen />
+                      {status(t) === "Escalated"
+                        ? "Human review requested"
+                        : doc
+                          ? "Recommended steps"
+                          : "Ask the customer"}
                     </h2>
-                    <span>{t.mode}</span>
+                    {t.mode !== "Local retrieval" && <span>{t.mode}</span>}
                   </div>
-                  <p>{t.reason}</p>
-                  {doc && (
+                  {status(t) === "Escalated" ? (
+                    <p>
+                      Review the impact and collect redacted logs before
+                      proceeding.
+                    </p>
+                  ) : (
+                    !doc && <p>{t.reason}</p>
+                  )}
+                  {doc && status(t) !== "Escalated" && (
                     <>
                       <Steps doc={doc} />
                       <button className="source" onClick={() => M(doc)}>
                         <FileText />
-                        {doc.id} · {doc.title}
+                        Source · {doc.title}
                         <ChevronRight />
                       </button>
                     </>
                   )}
                 </div>
                 <div className="actions">
+                  <button className="primary" onClick={() => M("reply")}>
+                    <Copy />
+                    Draft reply
+                  </button>
                   <button
-                    className="primary"
                     disabled={busy}
                     onClick={() =>
                       post(status(t) === "Resolved" ? "Reopened" : "Resolved")
@@ -340,14 +373,12 @@ function App() {
                       Escalate
                     </button>
                   )}
-                  <button onClick={() => M("reply")}>
-                    <Copy />
-                    Draft reply
-                  </button>
-                  <button onClick={() => M("sf")}>
-                    <Cloud />
-                    {t.case ? "Case linked" : "Salesforce"}
-                  </button>
+                  {data.sf && (
+                    <button onClick={() => M("sf")}>
+                      <Cloud />
+                      {t.case ? "Case linked" : "Salesforce"}
+                    </button>
+                  )}
                 </div>
               </div>
             ) : (
@@ -358,7 +389,7 @@ function App() {
       ) : page === 1 ? (
         <section>
           <h1>Knowledge base</h1>
-          <p>{docs.length} internal runbooks · Demo content</p>
+          <p>{docs.length} troubleshooting guides</p>
           {docs.map((d) => (
             <details key={d.id}>
               <summary>
@@ -395,7 +426,7 @@ function App() {
                   {window.demoRequest && "Tickets stay in this tab. "}{" "}
                   {data.ai
                     ? "Ticket text may be sent to Gemini."
-                    : "Local analysis is enabled."}
+                    : "SupportIQ searches the guides for a solution."}
                 </p>
                 Requester
                 <input name="name" required autoFocus maxLength="60" />
