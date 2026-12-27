@@ -1,6 +1,6 @@
 # SupportIQ
 
-**Live demo** · <https://supportiq-adharika.nutmegcacao128.chatgpt.site>
+**Live demo** · <https://supportiq-adharika.onrender.com>
 
 SupportIQ helps support engineers decide whether to suggest a fix, ask for more details or escalate a ticket. Each suggested fix links to the troubleshooting guide behind it so the engineer can check the advice before replying.
 
@@ -14,7 +14,7 @@ SupportIQ uses retrieval-augmented generation (RAG). It ranks 32 troubleshooting
 
 ```mermaid
 flowchart TD
-    A[React ticket inbox] --> B[Server-side ticket analysis]
+    A[React ticket inbox] --> B[FastAPI on Render]
     B --> C[TF-IDF and cosine similarity]
     K[(32 troubleshooting guides)] --> C
     C --> D{Routing rules}
@@ -27,7 +27,7 @@ flowchart TD
     I --> J[Engineer reviews and edits reply]
 ```
 
-If Gemini is unavailable or returns malformed steps, SupportIQ displays the original guide’s instructions. The public demo runs on a JavaScript worker. The Python version uses FastAPI. Both use the same guide library, vocabulary, weights and routing policy.
+If Gemini is unavailable or returns malformed steps, SupportIQ displays the original guide’s instructions. The live demo runs on Render. FastAPI serves the React frontend and processes each ticket while the inbox stays in your browser.
 
 ## How ticket details change the recommendation
 
