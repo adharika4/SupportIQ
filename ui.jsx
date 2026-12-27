@@ -51,7 +51,7 @@ function Steps({ doc }) {
   );
 }
 function Report({ results }) {
-  const [key, K] = state("Routing audit");
+  const [key, K] = state("Validation");
   const rows = results[key] || Object.values(results)[0];
   const misses = rows.filter((r) => r.actual !== r.expected);
   return (
@@ -68,11 +68,13 @@ function Report({ results }) {
           decision
         </h2>
         <p>
-          {key === "Routing audit"
-            ? "New phrasing and requests outside the guides. These examples have since informed fixes."
-            : key === "Additional tickets"
-              ? "Earlier regression tests covering paraphrases and incidents."
-              : "Development examples used to adjust the rules. These results do not measure accuracy on real customers."}
+          {key === "Validation"
+            ? "New synthetic tickets covering all guides, clarification requests and incidents. The routing rules were frozen before this run."
+            : key === "Routing audit"
+              ? "New phrasing and requests outside the guides. These examples have since informed fixes."
+              : key === "Additional tickets"
+                ? "Earlier regression tests covering paraphrases and incidents."
+                : "Development examples used to adjust the rules. These results do not measure accuracy on real customers."}
         </p>
         {misses.length > 0 && (
           <p>

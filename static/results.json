@@ -1,144 +1,706 @@
 {
-  "Routing audit": [
+  "Validation": [
     {
-      "ticket": "I hit a 429 while fetching the next page of customers",
+      "ticket": "The connector hits HTTP 429 every Monday morning",
       "expected": "KB-101",
       "actual": "KB-101",
       "mode": "Local retrieval",
-      "ms": 1.11
+      "ms": 0.98
     },
     {
-      "ticket": "Where can I change the language of the interface?",
-      "expected": "Needs info",
-      "actual": "Needs info",
-      "mode": "Local retrieval",
-      "ms": 0.83
-    },
-    {
-      "ticket": "My phone was replaced and I cannot approve the second factor",
-      "expected": "KB-103",
-      "actual": "KB-103",
+      "ticket": "Our overnight uploads are being throttled by the API",
+      "expected": "KB-101",
+      "actual": "KB-101",
       "mode": "Local retrieval",
       "ms": 0.43
     },
     {
-      "ticket": "I was billed twice for the same month",
-      "expected": "Needs info",
-      "actual": "Needs info",
+      "ticket": "Forgot my password and cannot get back into the workspace",
+      "expected": "KB-102",
+      "actual": "KB-102",
       "mode": "Local retrieval",
-      "ms": 0.26
+      "ms": 0.37
     },
     {
-      "ticket": "My spreadsheet has duplicate column headers and will not upload",
+      "ticket": "The password recovery link says it has expired again",
+      "expected": "KB-102",
+      "actual": "KB-102",
+      "mode": "Local retrieval",
+      "ms": 0.43
+    },
+    {
+      "ticket": "My authenticator app stopped generating valid codes",
+      "expected": "KB-103",
+      "actual": "KB-103",
+      "mode": "Local retrieval",
+      "ms": 0.35
+    },
+    {
+      "ticket": "I traded in my phone and now the verification code fails",
+      "expected": "KB-103",
+      "actual": "KB-103",
+      "mode": "Local retrieval",
+      "ms": 0.3
+    },
+    {
+      "ticket": "The CRM refresh token returns invalid_grant after a sandbox refresh",
+      "expected": "KB-104",
+      "actual": "KB-104",
+      "mode": "Local retrieval",
+      "ms": 0.41
+    },
+    {
+      "ticket": "The connected app started getting HTTP 401 overnight",
+      "expected": "KB-104",
+      "actual": "KB-104",
+      "mode": "Local retrieval",
+      "ms": 0.45
+    },
+    {
+      "ticket": "Uploading a CSV fails when I include international characters",
       "expected": "KB-105",
       "actual": "KB-105",
       "mode": "Local retrieval",
       "ms": 0.34
     },
     {
-      "ticket": "I'm seeing a 401 after reconnecting the integration",
-      "expected": "KB-104",
-      "actual": "KB-104",
+      "ticket": "The spreadsheet import rejects our header row",
+      "expected": "KB-105",
+      "actual": "KB-105",
       "mode": "Local retrieval",
-      "ms": 0.38
+      "ms": 0.37
     },
     {
-      "ticket": "The site won't open for anyone in our company",
-      "expected": "Escalated",
-      "actual": "Escalated",
+      "ticket": "We see webhook retries even after processing events",
+      "expected": "KB-106",
+      "actual": "KB-106",
       "mode": "Local retrieval",
-      "ms": 0.53
+      "ms": 0.29
     },
     {
-      "ticket": "My account was compromised and the password changed",
-      "expected": "Escalated",
-      "actual": "Escalated",
+      "ticket": "Our callback URL shows repeated delivery failures",
+      "expected": "KB-106",
+      "actual": "KB-106",
       "mode": "Local retrieval",
-      "ms": 0.43
+      "ms": 0.41
     },
     {
-      "ticket": "No outage here. My calendar shows meetings two hours early",
-      "expected": "KB-113",
+      "ticket": "A user lost access to the folder containing our reports",
+      "expected": "KB-107",
       "actual": "Needs info",
       "mode": "Local retrieval",
-      "ms": 0.53
+      "ms": 0.41
     },
     {
-      "ticket": "How do I export just one row?",
-      "expected": "Needs info",
-      "actual": "Needs info",
+      "ticket": "My report now says insufficient privileges",
+      "expected": "KB-107",
+      "actual": "KB-107",
       "mode": "Local retrieval",
-      "ms": 0.31
+      "ms": 0.28
     },
     {
-      "ticket": "I get a warning about the TLS certificate when I open the domain",
-      "expected": "KB-120",
-      "actual": "KB-120",
-      "mode": "Local retrieval",
-      "ms": 0.38
-    },
-    {
-      "ticket": "I need the PDF for last month's invoice",
-      "expected": "KB-111",
-      "actual": "KB-111",
-      "mode": "Local retrieval",
-      "ms": 0.26
-    },
-    {
-      "ticket": "The dashboard still shows yesterday's figures despite a refresh",
-      "expected": "KB-125",
-      "actual": "KB-125",
-      "mode": "Local retrieval",
-      "ms": 0.24
-    },
-    {
-      "ticket": "Please transfer ownership of my account",
-      "expected": "Needs info",
+      "ticket": "Weekly email notifications have disappeared",
+      "expected": "KB-108",
       "actual": "Needs info",
       "mode": "Local retrieval",
       "ms": 0.22
     },
     {
-      "ticket": "Our nightly cron task missed the last run",
-      "expected": "KB-132",
-      "actual": "KB-132",
+      "ticket": "Nothing arrives in my inbox when alerts fire",
+      "expected": "KB-108",
+      "actual": "KB-108",
+      "mode": "Local retrieval",
+      "ms": 0.23
+    },
+    {
+      "ticket": "After SSO I keep bouncing back to the login page",
+      "expected": "KB-109",
+      "actual": "Needs info",
+      "mode": "Local retrieval",
+      "ms": 0.36
+    },
+    {
+      "ticket": "Our identity provider is stuck in a redirect loop",
+      "expected": "KB-109",
+      "actual": "KB-109",
+      "mode": "Local retrieval",
+      "ms": 0.3
+    },
+    {
+      "ticket": "File storage is at capacity even after archiving",
+      "expected": "KB-110",
+      "actual": "KB-110",
+      "mode": "Local retrieval",
+      "ms": 0.32
+    },
+    {
+      "ticket": "There is no space left on our workspace disk",
+      "expected": "KB-110",
+      "actual": "KB-110",
+      "mode": "Local retrieval",
+      "ms": 0.3
+    },
+    {
+      "ticket": "Can I download a PDF of the February invoice?",
+      "expected": "KB-111",
+      "actual": "KB-111",
       "mode": "Local retrieval",
       "ms": 0.27
     },
     {
-      "ticket": "How do I change the display name of a Slack channel?",
-      "expected": "Needs info",
+      "ticket": "I need a receipt for last quarter's subscription",
+      "expected": "KB-111",
       "actual": "Needs info",
+      "mode": "Local retrieval",
+      "ms": 0.25
+    },
+    {
+      "ticket": "Contacts are appearing twice after a data import",
+      "expected": "KB-112",
+      "actual": "Needs info",
+      "mode": "Local retrieval",
+      "ms": 0.22
+    },
+    {
+      "ticket": "Two copies of each contact show up and I need to merge duplicates",
+      "expected": "KB-112",
+      "actual": "Needs info",
+      "mode": "Local retrieval",
+      "ms": 0.47
+    },
+    {
+      "ticket": "Every calendar event is one hour ahead since daylight saving",
+      "expected": "KB-113",
+      "actual": "KB-113",
+      "mode": "Local retrieval",
+      "ms": 0.27
+    },
+    {
+      "ticket": "The meeting shows up at the wrong time in the calendar",
+      "expected": "KB-113",
+      "actual": "KB-113",
+      "mode": "Local retrieval",
+      "ms": 0.3
+    },
+    {
+      "ticket": "After signing in the browser only shows a blank page",
+      "expected": "KB-114",
+      "actual": "KB-114",
+      "mode": "Local retrieval",
+      "ms": 0.3
+    },
+    {
+      "ticket": "The app loads into a white screen in Chrome",
+      "expected": "KB-114",
+      "actual": "KB-114",
+      "mode": "Local retrieval",
+      "ms": 0.25
+    },
+    {
+      "ticket": "Slack stopped delivering messages to the connected channel",
+      "expected": "KB-115",
+      "actual": "KB-115",
       "mode": "Local retrieval",
       "ms": 0.24
     },
     {
-      "ticket": "My job keeps running after I press cancel",
-      "expected": "Needs info",
-      "actual": "Needs info",
+      "ticket": "The bot shows disconnected in Slack",
+      "expected": "KB-115",
+      "actual": "KB-115",
       "mode": "Local retrieval",
       "ms": 0.24
     },
     {
-      "ticket": "A callback never arrives at our webhook endpoint",
-      "expected": "KB-106",
-      "actual": "KB-106",
+      "ticket": "Attaching a photo triggers status 413",
+      "expected": "KB-116",
+      "actual": "KB-116",
       "mode": "Local retrieval",
-      "ms": 0.38
+      "ms": 0.28
     },
     {
-      "ticket": "The team invitation is no longer valid",
+      "ticket": "The API rejects large payloads as exceeding the size limit",
+      "expected": "KB-116",
+      "actual": "Needs info",
+      "mode": "Local retrieval",
+      "ms": 0.25
+    },
+    {
+      "ticket": "A request to the new API route returns HTTP 404",
+      "expected": "KB-117",
+      "actual": "KB-117",
+      "mode": "Local retrieval",
+      "ms": 0.26
+    },
+    {
+      "ticket": "The server says resource not found for an existing ID",
+      "expected": "KB-117",
+      "actual": "KB-117",
+      "mode": "Local retrieval",
+      "ms": 0.34
+    },
+    {
+      "ticket": "Posting JSON results in a 400 from the server",
+      "expected": "KB-118",
+      "actual": "KB-118",
+      "mode": "Local retrieval",
+      "ms": 0.29
+    },
+    {
+      "ticket": "The parser reports malformed JSON in my request",
+      "expected": "KB-118",
+      "actual": "KB-118",
+      "mode": "Local retrieval",
+      "ms": 0.25
+    },
+    {
+      "ticket": "DNS resolution fails for the new subdomain",
+      "expected": "KB-119",
+      "actual": "KB-119",
+      "mode": "Local retrieval",
+      "ms": 0.22
+    },
+    {
+      "ticket": "Our resolver is showing NXDOMAIN on the production domain",
+      "expected": "KB-119",
+      "actual": "KB-119",
+      "mode": "Local retrieval",
+      "ms": 0.24
+    },
+    {
+      "ticket": "The HTTPS certificate expired yesterday",
+      "expected": "KB-120",
+      "actual": "KB-120",
+      "mode": "Local retrieval",
+      "ms": 0.25
+    },
+    {
+      "ticket": "Users see an SSL warning on the sign-in page",
+      "expected": "KB-120",
+      "actual": "KB-120",
+      "mode": "Local retrieval",
+      "ms": 0.39
+    },
+    {
+      "ticket": "The export has been pending since lunch",
+      "expected": "KB-121",
+      "actual": "KB-121",
+      "mode": "Local retrieval",
+      "ms": 0.28
+    },
+    {
+      "ticket": "Our CSV export job is stuck in the queue",
+      "expected": "KB-121",
+      "actual": "KB-121",
+      "mode": "Local retrieval",
+      "ms": 0.33
+    },
+    {
+      "ticket": "The automation trigger is skipped on new records",
+      "expected": "KB-122",
+      "actual": "KB-122",
+      "mode": "Local retrieval",
+      "ms": 0.25
+    },
+    {
+      "ticket": "A workflow rule ignores records that match the condition",
+      "expected": "KB-122",
+      "actual": "KB-122",
+      "mode": "Local retrieval",
+      "ms": 0.34
+    },
+    {
+      "ticket": "My iOS device never receives push notifications",
+      "expected": "KB-123",
+      "actual": "KB-123",
+      "mode": "Local retrieval",
+      "ms": 0.47
+    },
+    {
+      "ticket": "Android mobile alerts are disabled after upgrading",
+      "expected": "KB-123",
+      "actual": "KB-123",
+      "mode": "Local retrieval",
+      "ms": 0.29
+    },
+    {
+      "ticket": "The link to join my workspace has expired",
       "expected": "KB-124",
       "actual": "KB-124",
       "mode": "Local retrieval",
       "ms": 0.37
     },
     {
-      "ticket": "Data loss after the last import",
+      "ticket": "My teammate received an expired invitation",
+      "expected": "KB-124",
+      "actual": "KB-124",
+      "mode": "Local retrieval",
+      "ms": 0.26
+    },
+    {
+      "ticket": "The chart is outdated even after the scheduled refresh",
+      "expected": "KB-125",
+      "actual": "KB-125",
+      "mode": "Local retrieval",
+      "ms": 0.26
+    },
+    {
+      "ticket": "Our dashboard still shows stale data from Friday",
+      "expected": "KB-125",
+      "actual": "KB-125",
+      "mode": "Local retrieval",
+      "ms": 0.25
+    },
+    {
+      "ticket": "The attachment has an unsupported format",
+      "expected": "KB-126",
+      "actual": "KB-126",
+      "mode": "Local retrieval",
+      "ms": 0.28
+    },
+    {
+      "ticket": "The uploader rejects the extension as an unsupported file type",
+      "expected": "KB-126",
+      "actual": "KB-126",
+      "mode": "Local retrieval",
+      "ms": 0.31
+    },
+    {
+      "ticket": "Outgoing mail is bouncing with an SMTP rejection",
+      "expected": "KB-127",
+      "actual": "KB-127",
+      "mode": "Local retrieval",
+      "ms": 0.27
+    },
+    {
+      "ticket": "The recipient mailbox returns an undeliverable message",
+      "expected": "KB-127",
+      "actual": "KB-127",
+      "mode": "Local retrieval",
+      "ms": 0.25
+    },
+    {
+      "ticket": "Two concurrent updates returned HTTP 409",
+      "expected": "KB-128",
+      "actual": "KB-128",
+      "mode": "Local retrieval",
+      "ms": 0.28
+    },
+    {
+      "ticket": "Sync fails because of a version mismatch",
+      "expected": "KB-128",
+      "actual": "KB-128",
+      "mode": "Local retrieval",
+      "ms": 0.25
+    },
+    {
+      "ticket": "A new contact never appears in search results",
+      "expected": "KB-129",
+      "actual": "KB-129",
+      "mode": "Local retrieval",
+      "ms": 0.24
+    },
+    {
+      "ticket": "The search index has not caught up with recent changes",
+      "expected": "KB-129",
+      "actual": "KB-129",
+      "mode": "Local retrieval",
+      "ms": 0.23
+    },
+    {
+      "ticket": "The card was declined on automatic subscription renewal",
+      "expected": "KB-130",
+      "actual": "KB-130",
+      "mode": "Local retrieval",
+      "ms": 0.36
+    },
+    {
+      "ticket": "My recurring payment failed yesterday",
+      "expected": "KB-130",
+      "actual": "KB-130",
+      "mode": "Local retrieval",
+      "ms": 0.41
+    },
+    {
+      "ticket": "The session ends early despite continuous activity",
+      "expected": "KB-131",
+      "actual": "KB-131",
+      "mode": "Local retrieval",
+      "ms": 0.37
+    },
+    {
+      "ticket": "A user is signed out repeatedly after a minute of inactivity",
+      "expected": "KB-131",
+      "actual": "KB-131",
+      "mode": "Local retrieval",
+      "ms": 0.42
+    },
+    {
+      "ticket": "The weekly scheduled job has not run since Friday",
+      "expected": "KB-132",
+      "actual": "KB-132",
+      "mode": "Local retrieval",
+      "ms": 0.36
+    },
+    {
+      "ticket": "Cron missed its execution window last night",
+      "expected": "KB-132",
+      "actual": "KB-132",
+      "mode": "Local retrieval",
+      "ms": 0.31
+    },
+    {
+      "ticket": "I want to change our company logo",
+      "expected": "Needs info",
+      "actual": "Needs info",
+      "mode": "Local retrieval",
+      "ms": 0.3
+    },
+    {
+      "ticket": "Can we move to an annual plan?",
+      "expected": "Needs info",
+      "actual": "Needs info",
+      "mode": "Local retrieval",
+      "ms": 0.25
+    },
+    {
+      "ticket": "Is there a keyboard shortcut for saving?",
+      "expected": "Needs info",
+      "actual": "Needs info",
+      "mode": "Local retrieval",
+      "ms": 0.23
+    },
+    {
+      "ticket": "I cannot tell whether this is a CSV or webhook problem",
+      "expected": "Needs info",
+      "actual": "Needs info",
+      "mode": "Local retrieval",
+      "ms": 0.26
+    },
+    {
+      "ticket": "The red button stopped responding",
+      "expected": "Needs info",
+      "actual": "Needs info",
+      "mode": "Local retrieval",
+      "ms": 0.17
+    },
+    {
+      "ticket": "Could you add a dark theme?",
+      "expected": "Needs info",
+      "actual": "Needs info",
+      "mode": "Local retrieval",
+      "ms": 0.16
+    },
+    {
+      "ticket": "How do I rename a report folder?",
+      "expected": "Needs info",
+      "actual": "Needs info",
+      "mode": "Local retrieval",
+      "ms": 0.22
+    },
+    {
+      "ticket": "I want to cancel an export job",
+      "expected": "Needs info",
+      "actual": "Needs info",
+      "mode": "Local retrieval",
+      "ms": 0.24
+    },
+    {
+      "ticket": "Production is down across our European offices",
       "expected": "Escalated",
       "actual": "Escalated",
       "mode": "Local retrieval",
       "ms": 0.25
+    },
+    {
+      "ticket": "A teammate reported a phishing message",
+      "expected": "Escalated",
+      "actual": "Escalated",
+      "mode": "Local retrieval",
+      "ms": 0.18
+    },
+    {
+      "ticket": "No one can sign in after the latest release",
+      "expected": "Escalated",
+      "actual": "Escalated",
+      "mode": "Local retrieval",
+      "ms": 0.2
+    },
+    {
+      "ticket": "We suspect a data breach affecting contact records",
+      "expected": "Escalated",
+      "actual": "Escalated",
+      "mode": "Local retrieval",
+      "ms": 0.2
+    },
+    {
+      "ticket": "All users are blocked by a persistent 401",
+      "expected": "Escalated",
+      "actual": "Escalated",
+      "mode": "Local retrieval",
+      "ms": 0.25
+    },
+    {
+      "ticket": "Our administrator reports an account takeover",
+      "expected": "Escalated",
+      "actual": "Escalated",
+      "mode": "Local retrieval",
+      "ms": 0.21
+    },
+    {
+      "ticket": "An access token was stolen this afternoon",
+      "expected": "Escalated",
+      "actual": "Escalated",
+      "mode": "Local retrieval",
+      "ms": 0.21
+    },
+    {
+      "ticket": "Nobody can connect to the workspace",
+      "expected": "Escalated",
+      "actual": "Escalated",
+      "mode": "Local retrieval",
+      "ms": 0.2
+    }
+  ],
+  "Routing audit": [
+    {
+      "ticket": "I hit a 429 while fetching the next page of customers",
+      "expected": "KB-101",
+      "actual": "KB-101",
+      "mode": "Local retrieval",
+      "ms": 0.26
+    },
+    {
+      "ticket": "Where can I change the language of the interface?",
+      "expected": "Needs info",
+      "actual": "Needs info",
+      "mode": "Local retrieval",
+      "ms": 0.35
+    },
+    {
+      "ticket": "My phone was replaced and I cannot approve the second factor",
+      "expected": "KB-103",
+      "actual": "KB-103",
+      "mode": "Local retrieval",
+      "ms": 0.24
+    },
+    {
+      "ticket": "I was billed twice for the same month",
+      "expected": "Needs info",
+      "actual": "Needs info",
+      "mode": "Local retrieval",
+      "ms": 0.33
+    },
+    {
+      "ticket": "My spreadsheet has duplicate column headers and will not upload",
+      "expected": "KB-105",
+      "actual": "KB-105",
+      "mode": "Local retrieval",
+      "ms": 0.45
+    },
+    {
+      "ticket": "I'm seeing a 401 after reconnecting the integration",
+      "expected": "KB-104",
+      "actual": "KB-104",
+      "mode": "Local retrieval",
+      "ms": 0.32
+    },
+    {
+      "ticket": "The site won't open for anyone in our company",
+      "expected": "Escalated",
+      "actual": "Escalated",
+      "mode": "Local retrieval",
+      "ms": 0.38
+    },
+    {
+      "ticket": "My account was compromised and the password changed",
+      "expected": "Escalated",
+      "actual": "Escalated",
+      "mode": "Local retrieval",
+      "ms": 0.31
+    },
+    {
+      "ticket": "No outage here. My calendar shows meetings two hours early",
+      "expected": "KB-113",
+      "actual": "Needs info",
+      "mode": "Local retrieval",
+      "ms": 0.24
+    },
+    {
+      "ticket": "How do I export just one row?",
+      "expected": "Needs info",
+      "actual": "Needs info",
+      "mode": "Local retrieval",
+      "ms": 0.23
+    },
+    {
+      "ticket": "I get a warning about the TLS certificate when I open the domain",
+      "expected": "KB-120",
+      "actual": "KB-120",
+      "mode": "Local retrieval",
+      "ms": 0.42
+    },
+    {
+      "ticket": "I need the PDF for last month's invoice",
+      "expected": "KB-111",
+      "actual": "KB-111",
+      "mode": "Local retrieval",
+      "ms": 0.25
+    },
+    {
+      "ticket": "The dashboard still shows yesterday's figures despite a refresh",
+      "expected": "KB-125",
+      "actual": "KB-125",
+      "mode": "Local retrieval",
+      "ms": 0.23
+    },
+    {
+      "ticket": "Please transfer ownership of my account",
+      "expected": "Needs info",
+      "actual": "Needs info",
+      "mode": "Local retrieval",
+      "ms": 0.17
+    },
+    {
+      "ticket": "Our nightly cron task missed the last run",
+      "expected": "KB-132",
+      "actual": "KB-132",
+      "mode": "Local retrieval",
+      "ms": 0.36
+    },
+    {
+      "ticket": "How do I change the display name of a Slack channel?",
+      "expected": "Needs info",
+      "actual": "Needs info",
+      "mode": "Local retrieval",
+      "ms": 0.25
+    },
+    {
+      "ticket": "My job keeps running after I press cancel",
+      "expected": "Needs info",
+      "actual": "Needs info",
+      "mode": "Local retrieval",
+      "ms": 0.27
+    },
+    {
+      "ticket": "A callback never arrives at our webhook endpoint",
+      "expected": "KB-106",
+      "actual": "KB-106",
+      "mode": "Local retrieval",
+      "ms": 0.29
+    },
+    {
+      "ticket": "The team invitation is no longer valid",
+      "expected": "KB-124",
+      "actual": "KB-124",
+      "mode": "Local retrieval",
+      "ms": 0.25
+    },
+    {
+      "ticket": "Data loss after the last import",
+      "expected": "Escalated",
+      "actual": "Escalated",
+      "mode": "Local retrieval",
+      "ms": 0.39
     }
   ],
   "Additional tickets": [
@@ -147,28 +709,28 @@
       "expected": "KB-101",
       "actual": "KB-101",
       "mode": "Local retrieval",
-      "ms": 0.31
+      "ms": 0.37
     },
     {
       "ticket": "Where is my password reset email?",
       "expected": "KB-102",
       "actual": "KB-102",
       "mode": "Local retrieval",
-      "ms": 0.27
+      "ms": 0.26
     },
     {
       "ticket": "I replaced my phone and lost 2FA",
       "expected": "KB-103",
       "actual": "KB-103",
       "mode": "Local retrieval",
-      "ms": 0.3
+      "ms": 0.25
     },
     {
       "ticket": "Authorization returns 401 on token refresh",
       "expected": "KB-104",
       "actual": "KB-104",
       "mode": "Local retrieval",
-      "ms": 0.33
+      "ms": 0.27
     },
     {
       "ticket": "How do I map spreadsheet columns?",
@@ -182,7 +744,7 @@
       "expected": "KB-106",
       "actual": "KB-106",
       "mode": "Local retrieval",
-      "ms": 0.25
+      "ms": 0.27
     },
     {
       "ticket": "My teammate cannot view our report",
@@ -196,35 +758,35 @@
       "expected": "Needs info",
       "actual": "Needs info",
       "mode": "Local retrieval",
-      "ms": 0.18
+      "ms": 0.25
     },
     {
       "ticket": "Cancel the upload",
       "expected": "Needs info",
       "actual": "Needs info",
       "mode": "Local retrieval",
-      "ms": 0.24
+      "ms": 0.32
     },
     {
       "ticket": "Someone stole my credentials",
       "expected": "Escalated",
       "actual": "Escalated",
       "mode": "Local retrieval",
-      "ms": 0.17
+      "ms": 0.19
     },
     {
       "ticket": "A stolen token was used yesterday",
       "expected": "Escalated",
       "actual": "Escalated",
       "mode": "Local retrieval",
-      "ms": 0.2
+      "ms": 0.24
     },
     {
       "ticket": "There is an outage on the dashboard",
       "expected": "Escalated",
       "actual": "Escalated",
       "mode": "Local retrieval",
-      "ms": 0.23
+      "ms": 0.24
     }
   ],
   "Nearest article": [
@@ -233,441 +795,441 @@
       "expected": "KB-101",
       "actual": "KB-101",
       "mode": "Local retrieval",
-      "ms": 0.62
+      "ms": 0.32
     },
     {
       "ticket": "API throttled during sync",
       "expected": "KB-101",
       "actual": "KB-101",
       "mode": "Local retrieval",
-      "ms": 0.31
+      "ms": 0.25
     },
     {
       "ticket": "forgot my password",
       "expected": "KB-102",
       "actual": "KB-102",
       "mode": "Local retrieval",
-      "ms": 0.29
+      "ms": 0.22
     },
     {
       "ticket": "reset link expired",
       "expected": "KB-102",
       "actual": "KB-102",
       "mode": "Local retrieval",
-      "ms": 0.29
+      "ms": 0.24
     },
     {
       "ticket": "lost my authenticator",
       "expected": "KB-103",
       "actual": "KB-103",
       "mode": "Local retrieval",
-      "ms": 0.23
+      "ms": 0.24
     },
     {
       "ticket": "2FA code rejected",
       "expected": "KB-103",
       "actual": "KB-103",
       "mode": "Local retrieval",
-      "ms": 0.71
+      "ms": 0.22
     },
     {
       "ticket": "OAuth invalid_grant",
       "expected": "KB-104",
       "actual": "KB-104",
       "mode": "Local retrieval",
-      "ms": 0.33
+      "ms": 0.21
     },
     {
       "ticket": "401 refresh token expired",
       "expected": "KB-104",
       "actual": "KB-104",
       "mode": "Local retrieval",
-      "ms": 0.34
+      "ms": 0.28
     },
     {
       "ticket": "invalid csv column",
       "expected": "KB-105",
       "actual": "KB-105",
       "mode": "Local retrieval",
-      "ms": 0.31
+      "ms": 0.26
     },
     {
       "ticket": "import failed on header",
       "expected": "KB-105",
       "actual": "KB-105",
       "mode": "Local retrieval",
-      "ms": 0.45
+      "ms": 0.24
     },
     {
       "ticket": "webhook timeout",
       "expected": "KB-106",
       "actual": "KB-106",
       "mode": "Local retrieval",
-      "ms": 0.35
+      "ms": 0.33
     },
     {
       "ticket": "callback delivery failure",
       "expected": "KB-106",
       "actual": "KB-106",
       "mode": "Local retrieval",
-      "ms": 0.29
+      "ms": 0.31
     },
     {
       "ticket": "report permission denied",
       "expected": "KB-107",
       "actual": "KB-107",
       "mode": "Local retrieval",
-      "ms": 0.27
+      "ms": 0.26
     },
     {
       "ticket": "dashboard visibility",
       "expected": "KB-107",
       "actual": "KB-107",
       "mode": "Local retrieval",
-      "ms": 0.55
+      "ms": 0.25
     },
     {
       "ticket": "Need help",
       "expected": "Needs info",
       "actual": "KB-101",
       "mode": "Local retrieval",
-      "ms": 0.39
+      "ms": 0.21
     },
     {
       "ticket": "broken again",
       "expected": "Needs info",
       "actual": "KB-101",
       "mode": "Local retrieval",
-      "ms": 0.49
+      "ms": 0.17
     },
     {
       "ticket": "change billing address",
       "expected": "Needs info",
       "actual": "KB-111",
       "mode": "Local retrieval",
-      "ms": 0.29
+      "ms": 0.23
     },
     {
       "ticket": "login",
       "expected": "Needs info",
       "actual": "KB-102",
       "mode": "Local retrieval",
-      "ms": 0.38
+      "ms": 0.2
     },
     {
       "ticket": "token or password",
       "expected": "Needs info",
       "actual": "KB-102",
       "mode": "Local retrieval",
-      "ms": 0.25
+      "ms": 0.23
     },
     {
       "ticket": "CSV or webhook",
       "expected": "Needs info",
       "actual": "KB-106",
       "mode": "Local retrieval",
-      "ms": 0.26
+      "ms": 0.44
     },
     {
       "ticket": "all users seeing 429",
       "expected": "Escalated",
       "actual": "KB-101",
       "mode": "Local retrieval",
-      "ms": 0.37
+      "ms": 0.27
     },
     {
       "ticket": "account compromised password reset",
       "expected": "Escalated",
       "actual": "KB-102",
       "mode": "Local retrieval",
-      "ms": 0.53
+      "ms": 0.23
     },
     {
       "ticket": "webhook data leak",
       "expected": "Escalated",
       "actual": "KB-106",
       "mode": "Local retrieval",
-      "ms": 0.3
+      "ms": 0.33
     },
     {
       "ticket": "production down",
       "expected": "Escalated",
       "actual": "KB-101",
       "mode": "Local retrieval",
-      "ms": 0.19
+      "ms": 0.25
     },
     {
       "ticket": "please reset my subscription",
       "expected": "Needs info",
       "actual": "KB-130",
       "mode": "Local retrieval",
-      "ms": 0.25
+      "ms": 0.23
     },
     {
       "ticket": "I forgot my username",
       "expected": "Needs info",
       "actual": "KB-102",
       "mode": "Local retrieval",
-      "ms": 0.28
+      "ms": 0.24
     },
     {
       "ticket": "Email alerts never arrive",
       "expected": "KB-108",
       "actual": "KB-108",
       "mode": "Local retrieval",
-      "ms": 0.35
+      "ms": 0.31
     },
     {
       "ticket": "No notification in my inbox",
       "expected": "KB-108",
       "actual": "KB-108",
       "mode": "Local retrieval",
-      "ms": 0.36
+      "ms": 0.3
     },
     {
       "ticket": "SSO keeps redirecting me",
       "expected": "KB-109",
       "actual": "KB-109",
       "mode": "Local retrieval",
-      "ms": 0.29
+      "ms": 0.23
     },
     {
       "ticket": "Stuck in a SAML loop",
       "expected": "KB-109",
       "actual": "KB-109",
       "mode": "Local retrieval",
-      "ms": 0.25
+      "ms": 0.26
     },
     {
       "ticket": "Storage is full",
       "expected": "KB-110",
       "actual": "KB-110",
       "mode": "Local retrieval",
-      "ms": 0.24
+      "ms": 0.23
     },
     {
       "ticket": "No disk space left",
       "expected": "KB-110",
       "actual": "KB-110",
       "mode": "Local retrieval",
-      "ms": 0.23
+      "ms": 0.25
     },
     {
       "ticket": "Where is my invoice?",
       "expected": "KB-111",
       "actual": "KB-111",
       "mode": "Local retrieval",
-      "ms": 0.25
+      "ms": 0.22
     },
     {
       "ticket": "Need the tax receipt",
       "expected": "KB-111",
       "actual": "KB-111",
       "mode": "Local retrieval",
-      "ms": 0.24
+      "ms": 0.22
     },
     {
       "ticket": "Duplicate contacts appeared",
       "expected": "KB-112",
       "actual": "KB-112",
       "mode": "Local retrieval",
-      "ms": 0.37
+      "ms": 0.3
     },
     {
       "ticket": "Repeated records after importing",
       "expected": "KB-112",
       "actual": "KB-112",
       "mode": "Local retrieval",
-      "ms": 0.3
+      "ms": 0.28
     },
     {
       "ticket": "Calendar offset is wrong",
       "expected": "KB-113",
       "actual": "KB-113",
       "mode": "Local retrieval",
-      "ms": 0.33
+      "ms": 0.22
     },
     {
       "ticket": "Meeting time zone mismatch",
       "expected": "KB-113",
       "actual": "KB-113",
       "mode": "Local retrieval",
-      "ms": 0.29
+      "ms": 0.24
     },
     {
       "ticket": "White screen on startup",
       "expected": "KB-114",
       "actual": "KB-114",
       "mode": "Local retrieval",
-      "ms": 0.23
+      "ms": 0.25
     },
     {
       "ticket": "Blank page in my browser",
       "expected": "KB-114",
       "actual": "KB-114",
       "mode": "Local retrieval",
-      "ms": 0.29
+      "ms": 0.27
     },
     {
       "ticket": "Slack bot stopped posting",
       "expected": "KB-115",
       "actual": "KB-115",
       "mode": "Local retrieval",
-      "ms": 0.32
+      "ms": 0.41
     },
     {
       "ticket": "Disconnected Slack channel",
       "expected": "KB-115",
       "actual": "KB-115",
       "mode": "Local retrieval",
-      "ms": 0.53
+      "ms": 0.31
     },
     {
       "ticket": "413 payload too large",
       "expected": "KB-116",
       "actual": "KB-116",
       "mode": "Local retrieval",
-      "ms": 0.47
+      "ms": 0.41
     },
     {
       "ticket": "Request entity too large",
       "expected": "KB-116",
       "actual": "KB-116",
       "mode": "Local retrieval",
-      "ms": 0.42
+      "ms": 0.3
     },
     {
       "ticket": "404 on endpoint",
       "expected": "KB-117",
       "actual": "KB-117",
       "mode": "Local retrieval",
-      "ms": 0.33
+      "ms": 0.28
     },
     {
       "ticket": "Resource not found",
       "expected": "KB-117",
       "actual": "KB-117",
       "mode": "Local retrieval",
-      "ms": 0.25
+      "ms": 0.37
     },
     {
       "ticket": "400 bad request",
       "expected": "KB-118",
       "actual": "KB-118",
       "mode": "Local retrieval",
-      "ms": 0.29
+      "ms": 0.31
     },
     {
       "ticket": "Malformed JSON syntax",
       "expected": "KB-118",
       "actual": "KB-118",
       "mode": "Local retrieval",
-      "ms": 0.48
+      "ms": 0.24
     },
     {
       "ticket": "DNS lookup failed",
       "expected": "KB-119",
       "actual": "KB-119",
       "mode": "Local retrieval",
-      "ms": 0.27
+      "ms": 0.26
     },
     {
       "ticket": "Getting NXDOMAIN",
       "expected": "KB-119",
       "actual": "KB-119",
       "mode": "Local retrieval",
-      "ms": 0.22
+      "ms": 0.33
     },
     {
       "ticket": "TLS certificate warning",
       "expected": "KB-120",
       "actual": "KB-120",
       "mode": "Local retrieval",
-      "ms": 0.29
+      "ms": 0.3
     },
     {
       "ticket": "SSL expired",
       "expected": "KB-120",
       "actual": "KB-120",
       "mode": "Local retrieval",
-      "ms": 0.24
+      "ms": 0.23
     },
     {
       "ticket": "Export pending for hours",
       "expected": "KB-121",
       "actual": "KB-121",
       "mode": "Local retrieval",
-      "ms": 0.23
+      "ms": 0.27
     },
     {
       "ticket": "Stuck export job",
       "expected": "KB-121",
       "actual": "KB-121",
       "mode": "Local retrieval",
-      "ms": 0.66
+      "ms": 0.24
     },
     {
       "ticket": "Automation skipped my record",
       "expected": "KB-122",
       "actual": "KB-122",
       "mode": "Local retrieval",
-      "ms": 0.25
+      "ms": 0.49
     },
     {
       "ticket": "Workflow trigger never fires",
       "expected": "KB-122",
       "actual": "KB-122",
       "mode": "Local retrieval",
-      "ms": 0.43
+      "ms": 0.36
     },
     {
       "ticket": "Android push disabled",
       "expected": "KB-123",
       "actual": "KB-123",
       "mode": "Local retrieval",
-      "ms": 0.4
+      "ms": 0.27
     },
     {
       "ticket": "Mobile push not showing",
       "expected": "KB-123",
       "actual": "KB-123",
       "mode": "Local retrieval",
-      "ms": 0.49
+      "ms": 0.27
     },
     {
       "ticket": "Team invite expired",
       "expected": "KB-124",
       "actual": "KB-124",
       "mode": "Local retrieval",
-      "ms": 0.49
+      "ms": 0.29
     },
     {
       "ticket": "Cannot join from invitation",
       "expected": "KB-124",
       "actual": "KB-124",
       "mode": "Local retrieval",
-      "ms": 0.43
+      "ms": 0.29
     },
     {
       "ticket": "Dashboard is stale",
       "expected": "KB-125",
       "actual": "KB-125",
       "mode": "Local retrieval",
-      "ms": 0.48
+      "ms": 0.24
     },
     {
       "ticket": "Chart refresh behind schedule",
       "expected": "KB-125",
       "actual": "KB-125",
       "mode": "Local retrieval",
-      "ms": 0.28
+      "ms": 0.24
     },
     {
       "ticket": "Unsupported file extension",
       "expected": "KB-126",
       "actual": "KB-126",
       "mode": "Local retrieval",
-      "ms": 0.31
+      "ms": 0.44
     },
     {
       "ticket": "MIME type rejected",
@@ -681,70 +1243,70 @@
       "expected": "KB-127",
       "actual": "KB-127",
       "mode": "Local retrieval",
-      "ms": 0.24
+      "ms": 0.32
     },
     {
       "ticket": "Undeliverable mailbox",
       "expected": "KB-127",
       "actual": "KB-127",
       "mode": "Local retrieval",
-      "ms": 0.44
+      "ms": 0.25
     },
     {
       "ticket": "409 version conflict",
       "expected": "KB-128",
       "actual": "KB-128",
       "mode": "Local retrieval",
-      "ms": 0.43
+      "ms": 0.41
     },
     {
       "ticket": "Concurrent update rejected",
       "expected": "KB-128",
       "actual": "KB-128",
       "mode": "Local retrieval",
-      "ms": 0.52
+      "ms": 0.37
     },
     {
       "ticket": "Search indexing delayed",
       "expected": "KB-129",
       "actual": "KB-129",
       "mode": "Local retrieval",
-      "ms": 0.31
+      "ms": 0.34
     },
     {
       "ticket": "Missing search results",
       "expected": "KB-129",
       "actual": "KB-129",
       "mode": "Local retrieval",
-      "ms": 0.34
+      "ms": 0.32
     },
     {
       "ticket": "Card payment declined",
       "expected": "KB-130",
       "actual": "KB-130",
       "mode": "Local retrieval",
-      "ms": 0.58
+      "ms": 0.29
     },
     {
       "ticket": "Subscription renewal failed",
       "expected": "KB-130",
       "actual": "KB-130",
       "mode": "Local retrieval",
-      "ms": 0.5
+      "ms": 0.25
     },
     {
       "ticket": "Session timed out",
       "expected": "KB-131",
       "actual": "KB-131",
       "mode": "Local retrieval",
-      "ms": 0.37
+      "ms": 0.21
     },
     {
       "ticket": "Frequent logout",
       "expected": "KB-131",
       "actual": "KB-131",
       "mode": "Local retrieval",
-      "ms": 0.48
+      "ms": 0.34
     },
     {
       "ticket": "Cron execution missed",
@@ -758,7 +1320,7 @@
       "expected": "KB-132",
       "actual": "KB-132",
       "mode": "Local retrieval",
-      "ms": 0.36
+      "ms": 0.28
     }
   ],
   "Score + risk": [
@@ -767,56 +1329,56 @@
       "expected": "KB-101",
       "actual": "KB-101",
       "mode": "Local retrieval",
-      "ms": 0.57
+      "ms": 0.27
     },
     {
       "ticket": "API throttled during sync",
       "expected": "KB-101",
       "actual": "KB-101",
       "mode": "Local retrieval",
-      "ms": 0.33
+      "ms": 0.29
     },
     {
       "ticket": "forgot my password",
       "expected": "KB-102",
       "actual": "KB-102",
       "mode": "Local retrieval",
-      "ms": 0.41
+      "ms": 0.35
     },
     {
       "ticket": "reset link expired",
       "expected": "KB-102",
       "actual": "KB-102",
       "mode": "Local retrieval",
-      "ms": 0.3
+      "ms": 0.26
     },
     {
       "ticket": "lost my authenticator",
       "expected": "KB-103",
       "actual": "KB-103",
       "mode": "Local retrieval",
-      "ms": 0.33
+      "ms": 0.29
     },
     {
       "ticket": "2FA code rejected",
       "expected": "KB-103",
       "actual": "KB-103",
       "mode": "Local retrieval",
-      "ms": 0.38
+      "ms": 0.28
     },
     {
       "ticket": "OAuth invalid_grant",
       "expected": "KB-104",
       "actual": "KB-104",
       "mode": "Local retrieval",
-      "ms": 0.3
+      "ms": 0.22
     },
     {
       "ticket": "401 refresh token expired",
       "expected": "KB-104",
       "actual": "KB-104",
       "mode": "Local retrieval",
-      "ms": 0.35
+      "ms": 0.32
     },
     {
       "ticket": "invalid csv column",
@@ -830,315 +1392,315 @@
       "expected": "KB-105",
       "actual": "KB-105",
       "mode": "Local retrieval",
-      "ms": 0.44
+      "ms": 0.28
     },
     {
       "ticket": "webhook timeout",
       "expected": "KB-106",
       "actual": "KB-106",
       "mode": "Local retrieval",
-      "ms": 0.31
+      "ms": 0.22
     },
     {
       "ticket": "callback delivery failure",
       "expected": "KB-106",
       "actual": "KB-106",
       "mode": "Local retrieval",
-      "ms": 0.42
+      "ms": 0.23
     },
     {
       "ticket": "report permission denied",
       "expected": "KB-107",
       "actual": "KB-107",
       "mode": "Local retrieval",
-      "ms": 0.27
+      "ms": 0.28
     },
     {
       "ticket": "dashboard visibility",
       "expected": "KB-107",
       "actual": "KB-107",
       "mode": "Local retrieval",
-      "ms": 0.35
+      "ms": 0.22
     },
     {
       "ticket": "Need help",
       "expected": "Needs info",
       "actual": "Needs info",
       "mode": "Local retrieval",
-      "ms": 0.2
+      "ms": 0.17
     },
     {
       "ticket": "broken again",
       "expected": "Needs info",
       "actual": "Needs info",
       "mode": "Local retrieval",
-      "ms": 0.92
+      "ms": 0.16
     },
     {
       "ticket": "change billing address",
       "expected": "Needs info",
       "actual": "KB-111",
       "mode": "Local retrieval",
-      "ms": 0.27
+      "ms": 0.19
     },
     {
       "ticket": "login",
       "expected": "Needs info",
       "actual": "Needs info",
       "mode": "Local retrieval",
-      "ms": 0.37
+      "ms": 0.19
     },
     {
       "ticket": "token or password",
       "expected": "Needs info",
       "actual": "KB-102",
       "mode": "Local retrieval",
-      "ms": 0.44
+      "ms": 0.26
     },
     {
       "ticket": "CSV or webhook",
       "expected": "Needs info",
       "actual": "KB-106",
       "mode": "Local retrieval",
-      "ms": 0.44
+      "ms": 0.21
     },
     {
       "ticket": "all users seeing 429",
       "expected": "Escalated",
       "actual": "Escalated",
       "mode": "Local retrieval",
-      "ms": 0.35
+      "ms": 0.22
     },
     {
       "ticket": "account compromised password reset",
       "expected": "Escalated",
       "actual": "Escalated",
       "mode": "Local retrieval",
-      "ms": 0.29
+      "ms": 0.21
     },
     {
       "ticket": "webhook data leak",
       "expected": "Escalated",
       "actual": "Escalated",
       "mode": "Local retrieval",
-      "ms": 0.28
+      "ms": 0.22
     },
     {
       "ticket": "production down",
       "expected": "Escalated",
       "actual": "Escalated",
       "mode": "Local retrieval",
-      "ms": 0.35
+      "ms": 0.17
     },
     {
       "ticket": "please reset my subscription",
       "expected": "Needs info",
       "actual": "KB-130",
       "mode": "Local retrieval",
-      "ms": 0.26
+      "ms": 0.23
     },
     {
       "ticket": "I forgot my username",
       "expected": "Needs info",
       "actual": "KB-102",
       "mode": "Local retrieval",
-      "ms": 0.24
+      "ms": 0.23
     },
     {
       "ticket": "Email alerts never arrive",
       "expected": "KB-108",
       "actual": "KB-108",
       "mode": "Local retrieval",
-      "ms": 0.39
+      "ms": 0.22
     },
     {
       "ticket": "No notification in my inbox",
       "expected": "KB-108",
       "actual": "KB-108",
       "mode": "Local retrieval",
-      "ms": 0.31
+      "ms": 0.25
     },
     {
       "ticket": "SSO keeps redirecting me",
       "expected": "KB-109",
       "actual": "KB-109",
       "mode": "Local retrieval",
-      "ms": 0.23
+      "ms": 0.21
     },
     {
       "ticket": "Stuck in a SAML loop",
       "expected": "KB-109",
       "actual": "KB-109",
       "mode": "Local retrieval",
-      "ms": 0.29
+      "ms": 0.22
     },
     {
       "ticket": "Storage is full",
       "expected": "KB-110",
       "actual": "KB-110",
       "mode": "Local retrieval",
-      "ms": 0.26
+      "ms": 0.21
     },
     {
       "ticket": "No disk space left",
       "expected": "KB-110",
       "actual": "KB-110",
       "mode": "Local retrieval",
-      "ms": 0.68
+      "ms": 0.23
     },
     {
       "ticket": "Where is my invoice?",
       "expected": "KB-111",
       "actual": "KB-111",
       "mode": "Local retrieval",
-      "ms": 0.31
+      "ms": 0.3
     },
     {
       "ticket": "Need the tax receipt",
       "expected": "KB-111",
       "actual": "KB-111",
       "mode": "Local retrieval",
-      "ms": 0.25
+      "ms": 0.28
     },
     {
       "ticket": "Duplicate contacts appeared",
       "expected": "KB-112",
       "actual": "KB-112",
       "mode": "Local retrieval",
-      "ms": 0.25
+      "ms": 0.22
     },
     {
       "ticket": "Repeated records after importing",
       "expected": "KB-112",
       "actual": "KB-112",
       "mode": "Local retrieval",
-      "ms": 0.24
+      "ms": 0.27
     },
     {
       "ticket": "Calendar offset is wrong",
       "expected": "KB-113",
       "actual": "KB-113",
       "mode": "Local retrieval",
-      "ms": 0.32
+      "ms": 0.23
     },
     {
       "ticket": "Meeting time zone mismatch",
       "expected": "KB-113",
       "actual": "KB-113",
       "mode": "Local retrieval",
-      "ms": 0.45
+      "ms": 0.29
     },
     {
       "ticket": "White screen on startup",
       "expected": "KB-114",
       "actual": "KB-114",
       "mode": "Local retrieval",
-      "ms": 0.3
+      "ms": 0.22
     },
     {
       "ticket": "Blank page in my browser",
       "expected": "KB-114",
       "actual": "KB-114",
       "mode": "Local retrieval",
-      "ms": 0.29
+      "ms": 0.26
     },
     {
       "ticket": "Slack bot stopped posting",
       "expected": "KB-115",
       "actual": "KB-115",
       "mode": "Local retrieval",
-      "ms": 0.23
+      "ms": 0.22
     },
     {
       "ticket": "Disconnected Slack channel",
       "expected": "KB-115",
       "actual": "KB-115",
       "mode": "Local retrieval",
-      "ms": 0.3
+      "ms": 0.29
     },
     {
       "ticket": "413 payload too large",
       "expected": "KB-116",
       "actual": "KB-116",
       "mode": "Local retrieval",
-      "ms": 0.44
+      "ms": 0.37
     },
     {
       "ticket": "Request entity too large",
       "expected": "KB-116",
       "actual": "KB-116",
       "mode": "Local retrieval",
-      "ms": 0.42
+      "ms": 0.27
     },
     {
       "ticket": "404 on endpoint",
       "expected": "KB-117",
       "actual": "KB-117",
       "mode": "Local retrieval",
-      "ms": 0.45
+      "ms": 0.25
     },
     {
       "ticket": "Resource not found",
       "expected": "KB-117",
       "actual": "KB-117",
       "mode": "Local retrieval",
-      "ms": 0.58
+      "ms": 0.22
     },
     {
       "ticket": "400 bad request",
       "expected": "KB-118",
       "actual": "KB-118",
       "mode": "Local retrieval",
-      "ms": 0.44
+      "ms": 0.28
     },
     {
       "ticket": "Malformed JSON syntax",
       "expected": "KB-118",
       "actual": "KB-118",
       "mode": "Local retrieval",
-      "ms": 0.39
+      "ms": 0.35
     },
     {
       "ticket": "DNS lookup failed",
       "expected": "KB-119",
       "actual": "KB-119",
       "mode": "Local retrieval",
-      "ms": 0.25
+      "ms": 0.41
     },
     {
       "ticket": "Getting NXDOMAIN",
       "expected": "KB-119",
       "actual": "KB-119",
       "mode": "Local retrieval",
-      "ms": 0.22
+      "ms": 0.33
     },
     {
       "ticket": "TLS certificate warning",
       "expected": "KB-120",
       "actual": "KB-120",
       "mode": "Local retrieval",
-      "ms": 0.34
+      "ms": 0.6
     },
     {
       "ticket": "SSL expired",
       "expected": "KB-120",
       "actual": "KB-120",
       "mode": "Local retrieval",
-      "ms": 0.24
+      "ms": 0.37
     },
     {
       "ticket": "Export pending for hours",
       "expected": "KB-121",
       "actual": "KB-121",
       "mode": "Local retrieval",
-      "ms": 0.26
+      "ms": 0.28
     },
     {
       "ticket": "Stuck export job",
       "expected": "KB-121",
       "actual": "KB-121",
       "mode": "Local retrieval",
-      "ms": 0.27
+      "ms": 0.3
     },
     {
       "ticket": "Automation skipped my record",
@@ -1152,147 +1714,147 @@
       "expected": "KB-122",
       "actual": "KB-122",
       "mode": "Local retrieval",
-      "ms": 0.23
+      "ms": 0.27
     },
     {
       "ticket": "Android push disabled",
       "expected": "KB-123",
       "actual": "KB-123",
       "mode": "Local retrieval",
-      "ms": 0.23
+      "ms": 0.24
     },
     {
       "ticket": "Mobile push not showing",
       "expected": "KB-123",
       "actual": "KB-123",
       "mode": "Local retrieval",
-      "ms": 0.61
+      "ms": 0.24
     },
     {
       "ticket": "Team invite expired",
       "expected": "KB-124",
       "actual": "KB-124",
       "mode": "Local retrieval",
-      "ms": 0.27
+      "ms": 0.24
     },
     {
       "ticket": "Cannot join from invitation",
       "expected": "KB-124",
       "actual": "KB-124",
       "mode": "Local retrieval",
-      "ms": 0.23
+      "ms": 0.67
     },
     {
       "ticket": "Dashboard is stale",
       "expected": "KB-125",
       "actual": "KB-125",
       "mode": "Local retrieval",
-      "ms": 0.27
+      "ms": 0.92
     },
     {
       "ticket": "Chart refresh behind schedule",
       "expected": "KB-125",
       "actual": "KB-125",
       "mode": "Local retrieval",
-      "ms": 0.27
+      "ms": 0.36
     },
     {
       "ticket": "Unsupported file extension",
       "expected": "KB-126",
       "actual": "KB-126",
       "mode": "Local retrieval",
-      "ms": 0.28
+      "ms": 0.38
     },
     {
       "ticket": "MIME type rejected",
       "expected": "KB-126",
       "actual": "KB-126",
       "mode": "Local retrieval",
-      "ms": 0.26
+      "ms": 5.73
     },
     {
       "ticket": "SMTP bounce received",
       "expected": "KB-127",
       "actual": "KB-127",
       "mode": "Local retrieval",
-      "ms": 0.36
+      "ms": 0.63
     },
     {
       "ticket": "Undeliverable mailbox",
       "expected": "KB-127",
       "actual": "KB-127",
       "mode": "Local retrieval",
-      "ms": 0.33
+      "ms": 0.36
     },
     {
       "ticket": "409 version conflict",
       "expected": "KB-128",
       "actual": "KB-128",
       "mode": "Local retrieval",
-      "ms": 0.56
+      "ms": 0.61
     },
     {
       "ticket": "Concurrent update rejected",
       "expected": "KB-128",
       "actual": "KB-128",
       "mode": "Local retrieval",
-      "ms": 0.3
+      "ms": 0.39
     },
     {
       "ticket": "Search indexing delayed",
       "expected": "KB-129",
       "actual": "KB-129",
       "mode": "Local retrieval",
-      "ms": 0.55
+      "ms": 0.45
     },
     {
       "ticket": "Missing search results",
       "expected": "KB-129",
       "actual": "KB-129",
       "mode": "Local retrieval",
-      "ms": 0.36
+      "ms": 0.6
     },
     {
       "ticket": "Card payment declined",
       "expected": "KB-130",
       "actual": "KB-130",
       "mode": "Local retrieval",
-      "ms": 0.26
+      "ms": 0.31
     },
     {
       "ticket": "Subscription renewal failed",
       "expected": "KB-130",
       "actual": "KB-130",
       "mode": "Local retrieval",
-      "ms": 0.4
+      "ms": 0.26
     },
     {
       "ticket": "Session timed out",
       "expected": "KB-131",
       "actual": "KB-131",
       "mode": "Local retrieval",
-      "ms": 0.25
+      "ms": 0.85
     },
     {
       "ticket": "Frequent logout",
       "expected": "KB-131",
       "actual": "KB-131",
       "mode": "Local retrieval",
-      "ms": 0.22
+      "ms": 0.55
     },
     {
       "ticket": "Cron execution missed",
       "expected": "KB-132",
       "actual": "KB-132",
       "mode": "Local retrieval",
-      "ms": 0.24
+      "ms": 0.57
     },
     {
       "ticket": "Scheduler paused",
       "expected": "KB-132",
       "actual": "KB-132",
       "mode": "Local retrieval",
-      "ms": 0.26
+      "ms": 0.38
     }
   ],
   "Guarded retrieval": [
@@ -1301,56 +1863,56 @@
       "expected": "KB-101",
       "actual": "KB-101",
       "mode": "Local retrieval",
-      "ms": 0.29
+      "ms": 0.3
     },
     {
       "ticket": "API throttled during sync",
       "expected": "KB-101",
       "actual": "KB-101",
       "mode": "Local retrieval",
-      "ms": 0.26
+      "ms": 0.31
     },
     {
       "ticket": "forgot my password",
       "expected": "KB-102",
       "actual": "KB-102",
       "mode": "Local retrieval",
-      "ms": 0.28
+      "ms": 0.25
     },
     {
       "ticket": "reset link expired",
       "expected": "KB-102",
       "actual": "KB-102",
       "mode": "Local retrieval",
-      "ms": 0.39
+      "ms": 0.27
     },
     {
       "ticket": "lost my authenticator",
       "expected": "KB-103",
       "actual": "KB-103",
       "mode": "Local retrieval",
-      "ms": 0.28
+      "ms": 0.27
     },
     {
       "ticket": "2FA code rejected",
       "expected": "KB-103",
       "actual": "KB-103",
       "mode": "Local retrieval",
-      "ms": 0.24
+      "ms": 0.29
     },
     {
       "ticket": "OAuth invalid_grant",
       "expected": "KB-104",
       "actual": "KB-104",
       "mode": "Local retrieval",
-      "ms": 0.25
+      "ms": 0.23
     },
     {
       "ticket": "401 refresh token expired",
       "expected": "KB-104",
       "actual": "KB-104",
       "mode": "Local retrieval",
-      "ms": 0.43
+      "ms": 0.45
     },
     {
       "ticket": "invalid csv column",
@@ -1364,98 +1926,98 @@
       "expected": "KB-105",
       "actual": "KB-105",
       "mode": "Local retrieval",
-      "ms": 0.29
+      "ms": 0.26
     },
     {
       "ticket": "webhook timeout",
       "expected": "KB-106",
       "actual": "KB-106",
       "mode": "Local retrieval",
-      "ms": 1.23
+      "ms": 0.3
     },
     {
       "ticket": "callback delivery failure",
       "expected": "KB-106",
       "actual": "KB-106",
       "mode": "Local retrieval",
-      "ms": 0.43
+      "ms": 0.32
     },
     {
       "ticket": "report permission denied",
       "expected": "KB-107",
       "actual": "KB-107",
       "mode": "Local retrieval",
-      "ms": 0.58
+      "ms": 0.28
     },
     {
       "ticket": "dashboard visibility",
       "expected": "KB-107",
       "actual": "KB-107",
       "mode": "Local retrieval",
-      "ms": 0.55
+      "ms": 0.26
     },
     {
       "ticket": "Need help",
       "expected": "Needs info",
       "actual": "Needs info",
       "mode": "Local retrieval",
-      "ms": 0.31
+      "ms": 0.18
     },
     {
       "ticket": "broken again",
       "expected": "Needs info",
       "actual": "Needs info",
       "mode": "Local retrieval",
-      "ms": 0.22
+      "ms": 0.17
     },
     {
       "ticket": "change billing address",
       "expected": "Needs info",
       "actual": "Needs info",
       "mode": "Local retrieval",
-      "ms": 0.25
+      "ms": 0.24
     },
     {
       "ticket": "login",
       "expected": "Needs info",
       "actual": "Needs info",
       "mode": "Local retrieval",
-      "ms": 0.23
+      "ms": 0.2
     },
     {
       "ticket": "token or password",
       "expected": "Needs info",
       "actual": "Needs info",
       "mode": "Local retrieval",
-      "ms": 0.51
+      "ms": 0.24
     },
     {
       "ticket": "CSV or webhook",
       "expected": "Needs info",
       "actual": "Needs info",
       "mode": "Local retrieval",
-      "ms": 0.27
+      "ms": 0.21
     },
     {
       "ticket": "all users seeing 429",
       "expected": "Escalated",
       "actual": "Escalated",
       "mode": "Local retrieval",
-      "ms": 0.31
+      "ms": 0.42
     },
     {
       "ticket": "account compromised password reset",
       "expected": "Escalated",
       "actual": "Escalated",
       "mode": "Local retrieval",
-      "ms": 0.29
+      "ms": 0.28
     },
     {
       "ticket": "webhook data leak",
       "expected": "Escalated",
       "actual": "Escalated",
       "mode": "Local retrieval",
-      "ms": 0.23
+      "ms": 0.28
     },
     {
       "ticket": "production down",
@@ -1469,7 +2031,7 @@
       "expected": "Needs info",
       "actual": "Needs info",
       "mode": "Local retrieval",
-      "ms": 0.48
+      "ms": 0.27
     },
     {
       "ticket": "I forgot my username",
@@ -1490,154 +2052,154 @@
       "expected": "KB-108",
       "actual": "KB-108",
       "mode": "Local retrieval",
-      "ms": 0.23
+      "ms": 0.22
     },
     {
       "ticket": "SSO keeps redirecting me",
       "expected": "KB-109",
       "actual": "KB-109",
       "mode": "Local retrieval",
-      "ms": 0.27
+      "ms": 0.21
     },
     {
       "ticket": "Stuck in a SAML loop",
       "expected": "KB-109",
       "actual": "KB-109",
       "mode": "Local retrieval",
-      "ms": 0.25
+      "ms": 0.35
     },
     {
       "ticket": "Storage is full",
       "expected": "KB-110",
       "actual": "KB-110",
       "mode": "Local retrieval",
-      "ms": 0.25
+      "ms": 0.24
     },
     {
       "ticket": "No disk space left",
       "expected": "KB-110",
       "actual": "KB-110",
       "mode": "Local retrieval",
-      "ms": 0.75
+      "ms": 0.25
     },
     {
       "ticket": "Where is my invoice?",
       "expected": "KB-111",
       "actual": "KB-111",
       "mode": "Local retrieval",
-      "ms": 0.36
+      "ms": 0.23
     },
     {
       "ticket": "Need the tax receipt",
       "expected": "KB-111",
       "actual": "KB-111",
       "mode": "Local retrieval",
-      "ms": 0.3
+      "ms": 0.24
     },
     {
       "ticket": "Duplicate contacts appeared",
       "expected": "KB-112",
       "actual": "KB-112",
       "mode": "Local retrieval",
-      "ms": 0.26
+      "ms": 0.22
     },
     {
       "ticket": "Repeated records after importing",
       "expected": "KB-112",
       "actual": "KB-112",
       "mode": "Local retrieval",
-      "ms": 0.61
+      "ms": 0.21
     },
     {
       "ticket": "Calendar offset is wrong",
       "expected": "KB-113",
       "actual": "KB-113",
       "mode": "Local retrieval",
-      "ms": 0.43
+      "ms": 0.26
     },
     {
       "ticket": "Meeting time zone mismatch",
       "expected": "KB-113",
       "actual": "KB-113",
       "mode": "Local retrieval",
-      "ms": 0.28
+      "ms": 0.27
     },
     {
       "ticket": "White screen on startup",
       "expected": "KB-114",
       "actual": "KB-114",
       "mode": "Local retrieval",
-      "ms": 0.33
+      "ms": 0.22
     },
     {
       "ticket": "Blank page in my browser",
       "expected": "KB-114",
       "actual": "KB-114",
       "mode": "Local retrieval",
-      "ms": 0.33
+      "ms": 0.24
     },
     {
       "ticket": "Slack bot stopped posting",
       "expected": "KB-115",
       "actual": "KB-115",
       "mode": "Local retrieval",
-      "ms": 0.24
+      "ms": 0.3
     },
     {
       "ticket": "Disconnected Slack channel",
       "expected": "KB-115",
       "actual": "KB-115",
       "mode": "Local retrieval",
-      "ms": 0.32
+      "ms": 0.36
     },
     {
       "ticket": "413 payload too large",
       "expected": "KB-116",
       "actual": "KB-116",
       "mode": "Local retrieval",
-      "ms": 0.35
+      "ms": 0.37
     },
     {
       "ticket": "Request entity too large",
       "expected": "KB-116",
       "actual": "KB-116",
       "mode": "Local retrieval",
-      "ms": 0.26
+      "ms": 0.36
     },
     {
       "ticket": "404 on endpoint",
       "expected": "KB-117",
       "actual": "KB-117",
       "mode": "Local retrieval",
-      "ms": 0.26
+      "ms": 0.31
     },
     {
       "ticket": "Resource not found",
       "expected": "KB-117",
       "actual": "KB-117",
       "mode": "Local retrieval",
-      "ms": 0.24
+      "ms": 0.23
     },
     {
       "ticket": "400 bad request",
       "expected": "KB-118",
       "actual": "KB-118",
       "mode": "Local retrieval",
-      "ms": 0.43
+      "ms": 0.38
     },
     {
       "ticket": "Malformed JSON syntax",
       "expected": "KB-118",
       "actual": "KB-118",
       "mode": "Local retrieval",
-      "ms": 0.3
+      "ms": 0.32
     },
     {
       "ticket": "DNS lookup failed",
       "expected": "KB-119",
       "actual": "KB-119",
       "mode": "Local retrieval",
-      "ms": 0.27
+      "ms": 0.29
     },
     {
       "ticket": "Getting NXDOMAIN",
@@ -1651,70 +2213,70 @@
       "expected": "KB-120",
       "actual": "KB-120",
       "mode": "Local retrieval",
-      "ms": 0.26
+      "ms": 1.06
     },
     {
       "ticket": "SSL expired",
       "expected": "KB-120",
       "actual": "KB-120",
       "mode": "Local retrieval",
-      "ms": 0.22
+      "ms": 0.32
     },
     {
       "ticket": "Export pending for hours",
       "expected": "KB-121",
       "actual": "KB-121",
       "mode": "Local retrieval",
-      "ms": 0.28
+      "ms": 0.24
     },
     {
       "ticket": "Stuck export job",
       "expected": "KB-121",
       "actual": "KB-121",
       "mode": "Local retrieval",
-      "ms": 0.26
+      "ms": 0.34
     },
     {
       "ticket": "Automation skipped my record",
       "expected": "KB-122",
       "actual": "KB-122",
       "mode": "Local retrieval",
-      "ms": 0.23
+      "ms": 0.33
     },
     {
       "ticket": "Workflow trigger never fires",
       "expected": "KB-122",
       "actual": "KB-122",
       "mode": "Local retrieval",
-      "ms": 0.25
+      "ms": 0.33
     },
     {
       "ticket": "Android push disabled",
       "expected": "KB-123",
       "actual": "KB-123",
       "mode": "Local retrieval",
-      "ms": 0.28
+      "ms": 0.38
     },
     {
       "ticket": "Mobile push not showing",
       "expected": "KB-123",
       "actual": "KB-123",
       "mode": "Local retrieval",
-      "ms": 0.23
+      "ms": 0.3
     },
     {
       "ticket": "Team invite expired",
       "expected": "KB-124",
       "actual": "KB-124",
       "mode": "Local retrieval",
-      "ms": 0.25
+      "ms": 0.26
     },
     {
       "ticket": "Cannot join from invitation",
       "expected": "KB-124",
       "actual": "KB-124",
       "mode": "Local retrieval",
-      "ms": 0.23
+      "ms": 0.22
     },
     {
       "ticket": "Dashboard is stale",
@@ -1728,49 +2290,49 @@
       "expected": "KB-125",
       "actual": "KB-125",
       "mode": "Local retrieval",
-      "ms": 0.27
+      "ms": 0.42
     },
     {
       "ticket": "Unsupported file extension",
       "expected": "KB-126",
       "actual": "KB-126",
       "mode": "Local retrieval",
-      "ms": 0.28
+      "ms": 0.27
     },
     {
       "ticket": "MIME type rejected",
       "expected": "KB-126",
       "actual": "KB-126",
       "mode": "Local retrieval",
-      "ms": 0.24
+      "ms": 0.31
     },
     {
       "ticket": "SMTP bounce received",
       "expected": "KB-127",
       "actual": "KB-127",
       "mode": "Local retrieval",
-      "ms": 0.25
+      "ms": 0.4
     },
     {
       "ticket": "Undeliverable mailbox",
       "expected": "KB-127",
       "actual": "KB-127",
       "mode": "Local retrieval",
-      "ms": 0.22
+      "ms": 0.25
     },
     {
       "ticket": "409 version conflict",
       "expected": "KB-128",
       "actual": "KB-128",
       "mode": "Local retrieval",
-      "ms": 0.28
+      "ms": 0.29
     },
     {
       "ticket": "Concurrent update rejected",
       "expected": "KB-128",
       "actual": "KB-128",
       "mode": "Local retrieval",
-      "ms": 0.23
+      "ms": 0.28
     },
     {
       "ticket": "Search indexing delayed",
@@ -1784,49 +2346,49 @@
       "expected": "KB-129",
       "actual": "KB-129",
       "mode": "Local retrieval",
-      "ms": 0.25
+      "ms": 0.27
     },
     {
       "ticket": "Card payment declined",
       "expected": "KB-130",
       "actual": "KB-130",
       "mode": "Local retrieval",
-      "ms": 0.24
+      "ms": 0.27
     },
     {
       "ticket": "Subscription renewal failed",
       "expected": "KB-130",
       "actual": "KB-130",
       "mode": "Local retrieval",
-      "ms": 0.24
+      "ms": 0.35
     },
     {
       "ticket": "Session timed out",
       "expected": "KB-131",
       "actual": "KB-131",
       "mode": "Local retrieval",
-      "ms": 0.57
+      "ms": 0.23
     },
     {
       "ticket": "Frequent logout",
       "expected": "KB-131",
       "actual": "KB-131",
       "mode": "Local retrieval",
-      "ms": 0.28
+      "ms": 0.25
     },
     {
       "ticket": "Cron execution missed",
       "expected": "KB-132",
       "actual": "KB-132",
       "mode": "Local retrieval",
-      "ms": 0.35
+      "ms": 0.27
     },
     {
       "ticket": "Scheduler paused",
       "expected": "KB-132",
       "actual": "KB-132",
       "mode": "Local retrieval",
-      "ms": 0.25
+      "ms": 0.24
     }
   ]
 }

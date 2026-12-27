@@ -7,12 +7,18 @@ tmp = tempfile.TemporaryDirectory()
 os.environ["SUPPORT_DB"] = tmp.name + "/test.db"
 import app
 from engine import analyze
-from evaluate import run
+from evaluate import run, validation, cases, audit, additional
 
 client = TestClient(app.app)
 
 
 class Tests(unittest.TestCase):
+    def test_validation_coverage(self):
+        from engine import docs
+        samples=validation+cases+audit+additional
+        self.assertEqual(len({r['ticket'].strip().casefold() for r in samples}),len(samples))
+        self.assertEqual({r['expected'] for r in validation}, {doc["id"] for doc in docs}|{"Escalated","Needs info"})
+
     def test_regression(self):
         for row in run():
             self.assertEqual(row["expected"], row["actual"], row)

@@ -21,6 +21,7 @@ async function submit(title, body = ".", env = {}) {
 }
 let checked = 0;
 for (const name of [
+  "Validation",
   "Guarded retrieval",
   "Additional tickets",
   "Routing audit",

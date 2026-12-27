@@ -27,10 +27,12 @@ def run(live=False, guarded=True, strict=True, dataset=None):
 
 
 audit = json.loads((ROOT / "audit.json").read_text())
+validation = json.loads((ROOT / "validation.json").read_text())
 
 
 def report():
     return {
+        "Validation": run(dataset=validation),
         "Routing audit": run(dataset=audit),
         "Additional tickets": run(dataset=additional),
         "Nearest article": run(guarded=False),

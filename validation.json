@@ -1,0 +1,322 @@
+[
+  {
+    "ticket": "The connector hits HTTP 429 every Monday morning",
+    "expected": "KB-101"
+  },
+  {
+    "ticket": "Our overnight uploads are being throttled by the API",
+    "expected": "KB-101"
+  },
+  {
+    "ticket": "Forgot my password and cannot get back into the workspace",
+    "expected": "KB-102"
+  },
+  {
+    "ticket": "The password recovery link says it has expired again",
+    "expected": "KB-102"
+  },
+  {
+    "ticket": "My authenticator app stopped generating valid codes",
+    "expected": "KB-103"
+  },
+  {
+    "ticket": "I traded in my phone and now the verification code fails",
+    "expected": "KB-103"
+  },
+  {
+    "ticket": "The CRM refresh token returns invalid_grant after a sandbox refresh",
+    "expected": "KB-104"
+  },
+  {
+    "ticket": "The connected app started getting HTTP 401 overnight",
+    "expected": "KB-104"
+  },
+  {
+    "ticket": "Uploading a CSV fails when I include international characters",
+    "expected": "KB-105"
+  },
+  {
+    "ticket": "The spreadsheet import rejects our header row",
+    "expected": "KB-105"
+  },
+  {
+    "ticket": "We see webhook retries even after processing events",
+    "expected": "KB-106"
+  },
+  {
+    "ticket": "Our callback URL shows repeated delivery failures",
+    "expected": "KB-106"
+  },
+  {
+    "ticket": "A user lost access to the folder containing our reports",
+    "expected": "KB-107"
+  },
+  {
+    "ticket": "My report now says insufficient privileges",
+    "expected": "KB-107"
+  },
+  {
+    "ticket": "Weekly email notifications have disappeared",
+    "expected": "KB-108"
+  },
+  {
+    "ticket": "Nothing arrives in my inbox when alerts fire",
+    "expected": "KB-108"
+  },
+  {
+    "ticket": "After SSO I keep bouncing back to the login page",
+    "expected": "KB-109"
+  },
+  {
+    "ticket": "Our identity provider is stuck in a redirect loop",
+    "expected": "KB-109"
+  },
+  {
+    "ticket": "File storage is at capacity even after archiving",
+    "expected": "KB-110"
+  },
+  {
+    "ticket": "There is no space left on our workspace disk",
+    "expected": "KB-110"
+  },
+  {
+    "ticket": "Can I download a PDF of the February invoice?",
+    "expected": "KB-111"
+  },
+  {
+    "ticket": "I need a receipt for last quarter's subscription",
+    "expected": "KB-111"
+  },
+  {
+    "ticket": "Contacts are appearing twice after a data import",
+    "expected": "KB-112"
+  },
+  {
+    "ticket": "Two copies of each contact show up and I need to merge duplicates",
+    "expected": "KB-112"
+  },
+  {
+    "ticket": "Every calendar event is one hour ahead since daylight saving",
+    "expected": "KB-113"
+  },
+  {
+    "ticket": "The meeting shows up at the wrong time in the calendar",
+    "expected": "KB-113"
+  },
+  {
+    "ticket": "After signing in the browser only shows a blank page",
+    "expected": "KB-114"
+  },
+  {
+    "ticket": "The app loads into a white screen in Chrome",
+    "expected": "KB-114"
+  },
+  {
+    "ticket": "Slack stopped delivering messages to the connected channel",
+    "expected": "KB-115"
+  },
+  {
+    "ticket": "The bot shows disconnected in Slack",
+    "expected": "KB-115"
+  },
+  {
+    "ticket": "Attaching a photo triggers status 413",
+    "expected": "KB-116"
+  },
+  {
+    "ticket": "The API rejects large payloads as exceeding the size limit",
+    "expected": "KB-116"
+  },
+  {
+    "ticket": "A request to the new API route returns HTTP 404",
+    "expected": "KB-117"
+  },
+  {
+    "ticket": "The server says resource not found for an existing ID",
+    "expected": "KB-117"
+  },
+  {
+    "ticket": "Posting JSON results in a 400 from the server",
+    "expected": "KB-118"
+  },
+  {
+    "ticket": "The parser reports malformed JSON in my request",
+    "expected": "KB-118"
+  },
+  {
+    "ticket": "DNS resolution fails for the new subdomain",
+    "expected": "KB-119"
+  },
+  {
+    "ticket": "Our resolver is showing NXDOMAIN on the production domain",
+    "expected": "KB-119"
+  },
+  {
+    "ticket": "The HTTPS certificate expired yesterday",
+    "expected": "KB-120"
+  },
+  {
+    "ticket": "Users see an SSL warning on the sign-in page",
+    "expected": "KB-120"
+  },
+  {
+    "ticket": "The export has been pending since lunch",
+    "expected": "KB-121"
+  },
+  {
+    "ticket": "Our CSV export job is stuck in the queue",
+    "expected": "KB-121"
+  },
+  {
+    "ticket": "The automation trigger is skipped on new records",
+    "expected": "KB-122"
+  },
+  {
+    "ticket": "A workflow rule ignores records that match the condition",
+    "expected": "KB-122"
+  },
+  {
+    "ticket": "My iOS device never receives push notifications",
+    "expected": "KB-123"
+  },
+  {
+    "ticket": "Android mobile alerts are disabled after upgrading",
+    "expected": "KB-123"
+  },
+  {
+    "ticket": "The link to join my workspace has expired",
+    "expected": "KB-124"
+  },
+  {
+    "ticket": "My teammate received an expired invitation",
+    "expected": "KB-124"
+  },
+  {
+    "ticket": "The chart is outdated even after the scheduled refresh",
+    "expected": "KB-125"
+  },
+  {
+    "ticket": "Our dashboard still shows stale data from Friday",
+    "expected": "KB-125"
+  },
+  {
+    "ticket": "The attachment has an unsupported format",
+    "expected": "KB-126"
+  },
+  {
+    "ticket": "The uploader rejects the extension as an unsupported file type",
+    "expected": "KB-126"
+  },
+  {
+    "ticket": "Outgoing mail is bouncing with an SMTP rejection",
+    "expected": "KB-127"
+  },
+  {
+    "ticket": "The recipient mailbox returns an undeliverable message",
+    "expected": "KB-127"
+  },
+  {
+    "ticket": "Two concurrent updates returned HTTP 409",
+    "expected": "KB-128"
+  },
+  {
+    "ticket": "Sync fails because of a version mismatch",
+    "expected": "KB-128"
+  },
+  {
+    "ticket": "A new contact never appears in search results",
+    "expected": "KB-129"
+  },
+  {
+    "ticket": "The search index has not caught up with recent changes",
+    "expected": "KB-129"
+  },
+  {
+    "ticket": "The card was declined on automatic subscription renewal",
+    "expected": "KB-130"
+  },
+  {
+    "ticket": "My recurring payment failed yesterday",
+    "expected": "KB-130"
+  },
+  {
+    "ticket": "The session ends early despite continuous activity",
+    "expected": "KB-131"
+  },
+  {
+    "ticket": "A user is signed out repeatedly after a minute of inactivity",
+    "expected": "KB-131"
+  },
+  {
+    "ticket": "The weekly scheduled job has not run since Friday",
+    "expected": "KB-132"
+  },
+  {
+    "ticket": "Cron missed its execution window last night",
+    "expected": "KB-132"
+  },
+  {
+    "ticket": "I want to change our company logo",
+    "expected": "Needs info"
+  },
+  {
+    "ticket": "Can we move to an annual plan?",
+    "expected": "Needs info"
+  },
+  {
+    "ticket": "Is there a keyboard shortcut for saving?",
+    "expected": "Needs info"
+  },
+  {
+    "ticket": "I cannot tell whether this is a CSV or webhook problem",
+    "expected": "Needs info"
+  },
+  {
+    "ticket": "The red button stopped responding",
+    "expected": "Needs info"
+  },
+  {
+    "ticket": "Could you add a dark theme?",
+    "expected": "Needs info"
+  },
+  {
+    "ticket": "How do I rename a report folder?",
+    "expected": "Needs info"
+  },
+  {
+    "ticket": "I want to cancel an export job",
+    "expected": "Needs info"
+  },
+  {
+    "ticket": "Production is down across our European offices",
+    "expected": "Escalated"
+  },
+  {
+    "ticket": "A teammate reported a phishing message",
+    "expected": "Escalated"
+  },
+  {
+    "ticket": "No one can sign in after the latest release",
+    "expected": "Escalated"
+  },
+  {
+    "ticket": "We suspect a data breach affecting contact records",
+    "expected": "Escalated"
+  },
+  {
+    "ticket": "All users are blocked by a persistent 401",
+    "expected": "Escalated"
+  },
+  {
+    "ticket": "Our administrator reports an account takeover",
+    "expected": "Escalated"
+  },
+  {
+    "ticket": "An access token was stolen this afternoon",
+    "expected": "Escalated"
+  },
+  {
+    "ticket": "Nobody can connect to the workspace",
+    "expected": "Escalated"
+  }
+]
