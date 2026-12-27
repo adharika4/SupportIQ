@@ -1,8 +1,8 @@
 # SupportIQ
 
-SupportIQ helps support engineers decide whether to suggest a fix, ask for more details or escalate a ticket. Each suggested fix links to the troubleshooting guide behind it so the engineer can check the advice before replying.
+**Live demo** · <https://supportiq-adharika.nutmegcacao128.chatgpt.site>
 
-[Explore the interactive demo](https://supportiq-adharika.nutmegcacao128.chatgpt.site) · [View routing evaluations](REPORT.md)
+SupportIQ helps support engineers decide whether to suggest a fix, ask for more details or escalate a ticket. Each suggested fix links to the troubleshooting guide behind it so the engineer can check the advice before replying.
 
 ![SupportIQ inbox showing an HTTP 429 ticket, recommended steps and the source guide](inbox.png)
 
@@ -30,6 +30,8 @@ flowchart TD
 If Gemini is unavailable or returns malformed steps, SupportIQ displays the original guide’s instructions. The public demo runs on a JavaScript worker. The Python version uses FastAPI. Both use the same guide library, vocabulary, weights and routing policy.
 
 ## How ticket details change the recommendation
+
+[View routing evaluations](REPORT.md)
 
 | Customer report | SupportIQ decision |
 | --- | --- |
