@@ -1,42 +1,38 @@
 # SupportIQ
 
-SupportIQ helps support engineers turn a technical ticket into an editable customer reply. It finds a relevant troubleshooting guide, suggests steps and links to the source for review.
+SupportIQ helps support engineers decide whether to suggest a fix, ask for more details or escalate a ticket. Each suggested fix links to the troubleshooting guide behind it so the engineer can check the advice before replying.
 
-[Try the demo](https://supportiq-adharika.nutmegcacao128.chatgpt.site) · [Deploy with Gemini](DEPLOY.md) · [View evaluation results](REPORT.md)
+[Explore the interactive demo](https://supportiq-adharika.nutmegcacao128.chatgpt.site) · [View routing evaluations](REPORT.md)
 
-## Try it
+![SupportIQ inbox showing an HTTP 429 ticket, recommended steps and the source guide](inbox.png)
 
-Select **Explore demo** and open Maya’s HTTP 429 ticket. Compare the recommended steps with the linked guide, then select **Draft reply** to edit and copy the response.
+## System architecture
 
-The demo includes five saved Gemini examples. New tickets use local search in your browser. Live Gemini generation is available through the Python backend.
+The Python backend uses retrieval-augmented generation (RAG). It searches 32 troubleshooting guides before asking Gemini to draft a response.
 
-![SupportIQ inbox showing a rate-limit ticket, recommended steps and the source guide](inbox.png)
-
-## Key features
-
-- **Ticket triage** assigns a category and priority, asks for missing details and flags potential incidents for human review.
-- **Guide search** ranks 32 sample guides using TF-IDF and cosine similarity.
-- **Gemini integration** uses the retrieved guides to generate three ticket-specific steps. If the service is unavailable, SupportIQ shows the matching guide’s steps.
-- **Salesforce integration** lets you create a Case after reviewing the ticket and confirming the action in the local app.
-
-## Run locally
-
-Use Python 3.12. The React frontend is already built.
-
-```sh
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m uvicorn app:app --host 127.0.0.1 --port 8000
+```mermaid
+flowchart TD
+    A[React ticket inbox] --> B[FastAPI analysis endpoint]
+    B --> C[TF-IDF and cosine similarity]
+    K[(32 troubleshooting guides)] --> C
+    C --> D{Routing rules}
+    D -->|Possible incident| E[Flag for human review]
+    D -->|Weak or ambiguous match| F[Ask for more details]
+    D -->|Clear match| G[Gemini receives ticket and top two guides]
+    G --> H[Check source ID and step format]
+    H -->|Source agrees| I[Show three steps and linked guide]
+    H -->|Source disagrees| F
+    I --> J[Engineer reviews and edits reply]
 ```
 
-On Windows PowerShell, replace the activation command with `.venv\Scripts\Activate.ps1`. Open [localhost:8000](http://localhost:8000).
+If Gemini is unavailable or returns malformed steps, SupportIQ displays the original guide’s instructions. The [browser demo](https://supportiq-adharika.nutmegcacao128.chatgpt.site) uses local retrieval for new tickets and includes five saved Gemini examples.
 
-For optional integrations, copy `.env.example` to `.env` and restart the server after adding your settings.
+## Example ticket
 
-| Setting | Purpose |
-| --- | --- |
-| `GEMINI_API_KEY` | Send eligible ticket subjects, descriptions and retrieved guides to Gemini for live generation. |
-| `SF_URL` and `SF_TOKEN` | Connect a Salesforce sandbox using its instance URL and an OAuth token with Case creation access. |
+> Our nightly sync started returning HTTP 429 after we increased the batch size.
 
-Use sample data and keep `.env` private. The local app has a shared SQLite inbox without authentication. For a public demo, follow the [Render deployment guide](DEPLOY.md).
+SupportIQ matches the ticket to **KB-101 · Handling API rate limits**. It suggests checking the `Retry-After` header, pausing the sync and testing one safe request before gradually increasing concurrency.
+
+If the customer adds that **all users are affected**, the incident rule takes priority. SupportIQ flags the ticket for human review instead of suggesting a routine retry.
+
+The engineer can edit and copy a reply, escalate the ticket or mark it resolved. The local app stores tickets in SQLite and can create a Salesforce Case after the engineer confirms.
