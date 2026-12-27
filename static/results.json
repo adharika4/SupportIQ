@@ -1,0 +1,554 @@
+{
+  "Nearest article": [
+    {
+      "ticket": "429 too many requests",
+      "expected": "KB-101",
+      "actual": "KB-101",
+      "mode": "Local retrieval",
+      "ms": 0.7
+    },
+    {
+      "ticket": "API throttled during sync",
+      "expected": "KB-101",
+      "actual": "KB-101",
+      "mode": "Local retrieval",
+      "ms": 0.34
+    },
+    {
+      "ticket": "forgot my password",
+      "expected": "KB-102",
+      "actual": "KB-102",
+      "mode": "Local retrieval",
+      "ms": 0.31
+    },
+    {
+      "ticket": "reset link expired",
+      "expected": "KB-102",
+      "actual": "KB-102",
+      "mode": "Local retrieval",
+      "ms": 0.2
+    },
+    {
+      "ticket": "lost my authenticator",
+      "expected": "KB-103",
+      "actual": "KB-103",
+      "mode": "Local retrieval",
+      "ms": 0.36
+    },
+    {
+      "ticket": "2FA code rejected",
+      "expected": "KB-103",
+      "actual": "KB-103",
+      "mode": "Local retrieval",
+      "ms": 0.22
+    },
+    {
+      "ticket": "OAuth invalid_grant",
+      "expected": "KB-104",
+      "actual": "KB-104",
+      "mode": "Local retrieval",
+      "ms": 0.22
+    },
+    {
+      "ticket": "401 refresh token expired",
+      "expected": "KB-104",
+      "actual": "KB-104",
+      "mode": "Local retrieval",
+      "ms": 0.28
+    },
+    {
+      "ticket": "invalid csv column",
+      "expected": "KB-105",
+      "actual": "KB-105",
+      "mode": "Local retrieval",
+      "ms": 0.3
+    },
+    {
+      "ticket": "import failed on header",
+      "expected": "KB-105",
+      "actual": "KB-105",
+      "mode": "Local retrieval",
+      "ms": 0.18
+    },
+    {
+      "ticket": "webhook timeout",
+      "expected": "KB-106",
+      "actual": "KB-106",
+      "mode": "Local retrieval",
+      "ms": 0.21
+    },
+    {
+      "ticket": "callback delivery failure",
+      "expected": "KB-106",
+      "actual": "KB-106",
+      "mode": "Local retrieval",
+      "ms": 0.15
+    },
+    {
+      "ticket": "report permission denied",
+      "expected": "KB-107",
+      "actual": "KB-107",
+      "mode": "Local retrieval",
+      "ms": 0.22
+    },
+    {
+      "ticket": "dashboard visibility",
+      "expected": "KB-107",
+      "actual": "KB-107",
+      "mode": "Local retrieval",
+      "ms": 0.18
+    },
+    {
+      "ticket": "Need help",
+      "expected": "Needs info",
+      "actual": "KB-107",
+      "mode": "Local retrieval",
+      "ms": 0.24
+    },
+    {
+      "ticket": "broken again",
+      "expected": "Needs info",
+      "actual": "KB-107",
+      "mode": "Local retrieval",
+      "ms": 0.18
+    },
+    {
+      "ticket": "change billing address",
+      "expected": "Needs info",
+      "actual": "KB-107",
+      "mode": "Local retrieval",
+      "ms": 0.15
+    },
+    {
+      "ticket": "login",
+      "expected": "Needs info",
+      "actual": "KB-102",
+      "mode": "Local retrieval",
+      "ms": 0.18
+    },
+    {
+      "ticket": "token or password",
+      "expected": "Needs info",
+      "actual": "KB-102",
+      "mode": "Local retrieval",
+      "ms": 0.15
+    },
+    {
+      "ticket": "CSV or webhook",
+      "expected": "Needs info",
+      "actual": "KB-106",
+      "mode": "Local retrieval",
+      "ms": 0.14
+    },
+    {
+      "ticket": "all users seeing 429",
+      "expected": "Escalated",
+      "actual": "KB-101",
+      "mode": "Local retrieval",
+      "ms": 0.14
+    },
+    {
+      "ticket": "account compromised password reset",
+      "expected": "Escalated",
+      "actual": "KB-102",
+      "mode": "Local retrieval",
+      "ms": 0.17
+    },
+    {
+      "ticket": "webhook data leak",
+      "expected": "Escalated",
+      "actual": "KB-106",
+      "mode": "Local retrieval",
+      "ms": 0.16
+    },
+    {
+      "ticket": "production down",
+      "expected": "Escalated",
+      "actual": "KB-107",
+      "mode": "Local retrieval",
+      "ms": 0.14
+    },
+    {
+      "ticket": "please reset my subscription",
+      "expected": "Needs info",
+      "actual": "KB-102",
+      "mode": "Local retrieval",
+      "ms": 0.14
+    },
+    {
+      "ticket": "I forgot my username",
+      "expected": "Needs info",
+      "actual": "KB-102",
+      "mode": "Local retrieval",
+      "ms": 0.14
+    }
+  ],
+  "Score + risk": [
+    {
+      "ticket": "429 too many requests",
+      "expected": "KB-101",
+      "actual": "KB-101",
+      "mode": "Local retrieval",
+      "ms": 0.14
+    },
+    {
+      "ticket": "API throttled during sync",
+      "expected": "KB-101",
+      "actual": "KB-101",
+      "mode": "Local retrieval",
+      "ms": 0.14
+    },
+    {
+      "ticket": "forgot my password",
+      "expected": "KB-102",
+      "actual": "KB-102",
+      "mode": "Local retrieval",
+      "ms": 0.16
+    },
+    {
+      "ticket": "reset link expired",
+      "expected": "KB-102",
+      "actual": "KB-102",
+      "mode": "Local retrieval",
+      "ms": 0.14
+    },
+    {
+      "ticket": "lost my authenticator",
+      "expected": "KB-103",
+      "actual": "KB-103",
+      "mode": "Local retrieval",
+      "ms": 0.31
+    },
+    {
+      "ticket": "2FA code rejected",
+      "expected": "KB-103",
+      "actual": "KB-103",
+      "mode": "Local retrieval",
+      "ms": 0.35
+    },
+    {
+      "ticket": "OAuth invalid_grant",
+      "expected": "KB-104",
+      "actual": "KB-104",
+      "mode": "Local retrieval",
+      "ms": 0.28
+    },
+    {
+      "ticket": "401 refresh token expired",
+      "expected": "KB-104",
+      "actual": "KB-104",
+      "mode": "Local retrieval",
+      "ms": 0.16
+    },
+    {
+      "ticket": "invalid csv column",
+      "expected": "KB-105",
+      "actual": "KB-105",
+      "mode": "Local retrieval",
+      "ms": 0.14
+    },
+    {
+      "ticket": "import failed on header",
+      "expected": "KB-105",
+      "actual": "KB-105",
+      "mode": "Local retrieval",
+      "ms": 0.14
+    },
+    {
+      "ticket": "webhook timeout",
+      "expected": "KB-106",
+      "actual": "KB-106",
+      "mode": "Local retrieval",
+      "ms": 0.14
+    },
+    {
+      "ticket": "callback delivery failure",
+      "expected": "KB-106",
+      "actual": "KB-106",
+      "mode": "Local retrieval",
+      "ms": 0.13
+    },
+    {
+      "ticket": "report permission denied",
+      "expected": "KB-107",
+      "actual": "KB-107",
+      "mode": "Local retrieval",
+      "ms": 0.28
+    },
+    {
+      "ticket": "dashboard visibility",
+      "expected": "KB-107",
+      "actual": "KB-107",
+      "mode": "Local retrieval",
+      "ms": 0.16
+    },
+    {
+      "ticket": "Need help",
+      "expected": "Needs info",
+      "actual": "Needs info",
+      "mode": "Local retrieval",
+      "ms": 0.14
+    },
+    {
+      "ticket": "broken again",
+      "expected": "Needs info",
+      "actual": "Needs info",
+      "mode": "Local retrieval",
+      "ms": 0.13
+    },
+    {
+      "ticket": "change billing address",
+      "expected": "Needs info",
+      "actual": "Needs info",
+      "mode": "Local retrieval",
+      "ms": 0.13
+    },
+    {
+      "ticket": "login",
+      "expected": "Needs info",
+      "actual": "Needs info",
+      "mode": "Local retrieval",
+      "ms": 0.14
+    },
+    {
+      "ticket": "token or password",
+      "expected": "Needs info",
+      "actual": "KB-102",
+      "mode": "Local retrieval",
+      "ms": 0.14
+    },
+    {
+      "ticket": "CSV or webhook",
+      "expected": "Needs info",
+      "actual": "Needs info",
+      "mode": "Local retrieval",
+      "ms": 0.19
+    },
+    {
+      "ticket": "all users seeing 429",
+      "expected": "Escalated",
+      "actual": "Escalated",
+      "mode": "Local retrieval",
+      "ms": 0.14
+    },
+    {
+      "ticket": "account compromised password reset",
+      "expected": "Escalated",
+      "actual": "Escalated",
+      "mode": "Local retrieval",
+      "ms": 0.13
+    },
+    {
+      "ticket": "webhook data leak",
+      "expected": "Escalated",
+      "actual": "Escalated",
+      "mode": "Local retrieval",
+      "ms": 0.13
+    },
+    {
+      "ticket": "production down",
+      "expected": "Escalated",
+      "actual": "Escalated",
+      "mode": "Local retrieval",
+      "ms": 0.14
+    },
+    {
+      "ticket": "please reset my subscription",
+      "expected": "Needs info",
+      "actual": "KB-102",
+      "mode": "Local retrieval",
+      "ms": 0.14
+    },
+    {
+      "ticket": "I forgot my username",
+      "expected": "Needs info",
+      "actual": "KB-102",
+      "mode": "Local retrieval",
+      "ms": 0.13
+    }
+  ],
+  "Guarded retrieval": [
+    {
+      "ticket": "429 too many requests",
+      "expected": "KB-101",
+      "actual": "KB-101",
+      "mode": "Local retrieval",
+      "ms": 0.17
+    },
+    {
+      "ticket": "API throttled during sync",
+      "expected": "KB-101",
+      "actual": "KB-101",
+      "mode": "Local retrieval",
+      "ms": 0.14
+    },
+    {
+      "ticket": "forgot my password",
+      "expected": "KB-102",
+      "actual": "KB-102",
+      "mode": "Local retrieval",
+      "ms": 0.13
+    },
+    {
+      "ticket": "reset link expired",
+      "expected": "KB-102",
+      "actual": "KB-102",
+      "mode": "Local retrieval",
+      "ms": 0.13
+    },
+    {
+      "ticket": "lost my authenticator",
+      "expected": "KB-103",
+      "actual": "KB-103",
+      "mode": "Local retrieval",
+      "ms": 0.28
+    },
+    {
+      "ticket": "2FA code rejected",
+      "expected": "KB-103",
+      "actual": "KB-103",
+      "mode": "Local retrieval",
+      "ms": 0.2
+    },
+    {
+      "ticket": "OAuth invalid_grant",
+      "expected": "KB-104",
+      "actual": "KB-104",
+      "mode": "Local retrieval",
+      "ms": 0.15
+    },
+    {
+      "ticket": "401 refresh token expired",
+      "expected": "KB-104",
+      "actual": "KB-104",
+      "mode": "Local retrieval",
+      "ms": 0.14
+    },
+    {
+      "ticket": "invalid csv column",
+      "expected": "KB-105",
+      "actual": "KB-105",
+      "mode": "Local retrieval",
+      "ms": 0.13
+    },
+    {
+      "ticket": "import failed on header",
+      "expected": "KB-105",
+      "actual": "KB-105",
+      "mode": "Local retrieval",
+      "ms": 0.82
+    },
+    {
+      "ticket": "webhook timeout",
+      "expected": "KB-106",
+      "actual": "KB-106",
+      "mode": "Local retrieval",
+      "ms": 0.16
+    },
+    {
+      "ticket": "callback delivery failure",
+      "expected": "KB-106",
+      "actual": "KB-106",
+      "mode": "Local retrieval",
+      "ms": 0.15
+    },
+    {
+      "ticket": "report permission denied",
+      "expected": "KB-107",
+      "actual": "KB-107",
+      "mode": "Local retrieval",
+      "ms": 0.14
+    },
+    {
+      "ticket": "dashboard visibility",
+      "expected": "KB-107",
+      "actual": "KB-107",
+      "mode": "Local retrieval",
+      "ms": 0.14
+    },
+    {
+      "ticket": "Need help",
+      "expected": "Needs info",
+      "actual": "Needs info",
+      "mode": "Local retrieval",
+      "ms": 0.16
+    },
+    {
+      "ticket": "broken again",
+      "expected": "Needs info",
+      "actual": "Needs info",
+      "mode": "Local retrieval",
+      "ms": 0.14
+    },
+    {
+      "ticket": "change billing address",
+      "expected": "Needs info",
+      "actual": "Needs info",
+      "mode": "Local retrieval",
+      "ms": 0.15
+    },
+    {
+      "ticket": "login",
+      "expected": "Needs info",
+      "actual": "Needs info",
+      "mode": "Local retrieval",
+      "ms": 0.14
+    },
+    {
+      "ticket": "token or password",
+      "expected": "Needs info",
+      "actual": "Needs info",
+      "mode": "Local retrieval",
+      "ms": 0.13
+    },
+    {
+      "ticket": "CSV or webhook",
+      "expected": "Needs info",
+      "actual": "Needs info",
+      "mode": "Local retrieval",
+      "ms": 0.13
+    },
+    {
+      "ticket": "all users seeing 429",
+      "expected": "Escalated",
+      "actual": "Escalated",
+      "mode": "Local retrieval",
+      "ms": 0.13
+    },
+    {
+      "ticket": "account compromised password reset",
+      "expected": "Escalated",
+      "actual": "Escalated",
+      "mode": "Local retrieval",
+      "ms": 0.16
+    },
+    {
+      "ticket": "webhook data leak",
+      "expected": "Escalated",
+      "actual": "Escalated",
+      "mode": "Local retrieval",
+      "ms": 0.14
+    },
+    {
+      "ticket": "production down",
+      "expected": "Escalated",
+      "actual": "Escalated",
+      "mode": "Local retrieval",
+      "ms": 0.23
+    },
+    {
+      "ticket": "please reset my subscription",
+      "expected": "Needs info",
+      "actual": "Needs info",
+      "mode": "Local retrieval",
+      "ms": 0.16
+    },
+    {
+      "ticket": "I forgot my username",
+      "expected": "Needs info",
+      "actual": "Needs info",
+      "mode": "Local retrieval",
+      "ms": 0.17
+    }
+  ]
+}
